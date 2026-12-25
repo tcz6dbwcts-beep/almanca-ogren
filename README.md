@@ -27,6 +27,7 @@ It is a plain static site (HTML, CSS, JavaScript): no build step, no server, no 
 - Wrong examples (after ✗, up to ✓) are never coloured: colour only marks what is right. Questions and answer options are not coloured either, because that would give the answer away.
 - German in lesson tables and answer options is recognised automatically (`langOf`, `germanGroup`), using words taken from the lessons. German inside Turkish sentences (mistake boxes, hints, answer explanations) is found by `germanRuns`.
 - All tokens (colours, type scale, spacing) are at the top of `style.css`. Text meets WCAG AA in light and dark mode.
+- `REFERENCES.md` lists websites to learn from, with what to borrow and what to leave. Read it before design work; the rules here win.
 
 ## Pictures
 - `pictures.js` holds the drawings in a short notation, explained at the top of the file. Keys are nouns with their article (`"der Tisch"`).
