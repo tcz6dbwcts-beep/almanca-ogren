@@ -19,6 +19,7 @@ It is a plain static site (HTML, CSS, JavaScript): no build step, no server, no 
 - **German is always set in the serif font** (Besley): `[lang="de"]`, `.de`, and `<i>` inside lesson text. Turkish uses Atkinson Hyperlegible Next, which keeps ı, i, l and I easy to tell apart.
 - Right and wrong are never shown in green and red, because those colours belong to *das* and *die*. Right is yellow with a tick, wrong is a dashed outline with a cross. In the article drill only a right answer floods the scene with colour.
 - Motion shows something: a picture acts when its word is spoken, colour spreads from the right article, a tapped picture travels into its lesson. All of it is off under "reduce motion".
+- **Finishing a lesson is the one big moment** (`celebrate` in `app.js`, `.result.pass` in `style.css`). The picture comes from the quiz to the stage and gets its last paint, its colour floods the screen while its word is spoken, then the view pulls back to its place on the street. It lasts about four seconds, plays in full only the first time a lesson is passed, and any tap or key skips it. Later passes and "reduce motion" show the same final screen.
 - Every page ends on the street: all lesson pictures on one ground line, painted as far as the learner has got. It is hidden during tests.
 - **All German text goes through `german()` in `app.js`.** It does two things:
   - It keeps an article and its noun on one line, with a no-break space added when the text is shown. Don't put no-break spaces in the lesson files.

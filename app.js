@@ -775,7 +775,8 @@
       }
     };
     document.addEventListener("keydown", onKey);
-    cleanup = () => document.removeEventListener("keydown", onKey);
+    let stopParty = () => {};
+    cleanup = () => { document.removeEventListener("keydown", onKey); stopParty(); };
 
     function shell() {
       main.innerHTML = `<div class="wrap quiz ${solo ? "solo" : ""}"><h1 class="unseen">${esc(opts.title)}: test</h1>
@@ -935,21 +936,82 @@
     function finish() {
       const pct = Math.round((score / items.length) * 100);
       const pass = !solo && pct >= 70;
+      const first = pass && !isDone(opts.unit.id);
       if (opts.onFinish) opts.onFinish(pct, score, items.length);
       markActive();
       const msg = pct >= 90 ? "Harika! Bu konuya hâkimsin." : pct >= 70 ? "Güzel! Ders tamamlandı." : pct >= 50 ? "Fena değil. Dersi bir kez daha okuyup tekrar dene." : "Bu konuyu tekrar etmekte fayda var. Acele etme!";
-      const word = solo ? opts.pic : opts.word[0], art = word.slice(0, 3);
-      main.innerHTML = `<section class="result ${pass ? "pass" : ""}" aria-label="Sonuç"><div class="wrap">
+      if (pass) return celebrate(pct, msg, first);
+      const word = solo ? opts.pic : opts.word[0];
+      main.innerHTML = `<section class="result" aria-label="Sonuç"><div class="wrap">
           <div class="txt"><div class="score">%${pct}</div><h1>${solo && pct >= 70 && pct < 90 ? "Güzel! İyi gidiyorsun." : msg}</h1>
-            <p>${esc(opts.title)}: ${items.length} sorudan ${score} doğru.${pass ? " Resmin boyandı." : solo ? "" : " Resmin tamamı %70'te boyanır."}</p>
+            <p>${esc(opts.title)}: ${items.length} sorudan ${score} doğru.${solo ? "" : " Resmin tamamı %70'te boyanır."}</p>
             <div class="actions">${pct < 70 ? `<button type="button" class="btn btn-primary" id="again">Tekrar dene</button>${solo ? "" : `<a class="btn" href="${opts.backHref}">Dersi oku</a>`}` : ""}${pct >= 70 || solo ? `<a class="btn ${pct >= 70 ? "btn-primary" : ""}" href="${opts.nextHref}">${esc(opts.nextLabel)}</a>` : ""}${pct >= 70 ? `<button type="button" class="btn" id="again">Tekrar dene</button>` : ""}</div></div>
           <div aria-hidden="true">${pic(word, solo ? 100 : pct)}</div></div></section>
-        ${wrong.length ? `<div class="wrap slim" style="padding-top:var(--s7)"><h2>Gözden geçir</h2><div style="margin-top:var(--s4)">${wrong.map((w) => `<div class="review-item">${explain(questionText(w.q), w.q)}${w.given ? `<s>${glue(w.given)}</s>` : ""}${answer(w.q, w.correct)}</div>`).join("")}</div></div>` : ""}`;
-      const p = $(".result .pic");
-      if (pass) setTimeout(() => { $(".result")?.classList.add("field", art, "lit"); paintTo(p, 100); setTimeout(() => act(p), 900); }, calm.matches ? 0 : 450);
-      else setTimeout(() => act(p), 400);
+        ${review()}`;
+      setTimeout(() => act($(".result .pic")), 400);
       window.scrollTo(0, 0);
-      $("#again").onclick = () => { i = 0; score = 0; marks = []; wrong.length = 0; const sh = shuffle(items); items.length = 0; items.push(...sh); shell(); show(); };
+      bindAgain();
+    }
+    function review() {
+      return wrong.length ? `<div class="wrap slim" style="padding-top:var(--s7)"><h2>Gözden geçir</h2><div style="margin-top:var(--s4)">${wrong.map((w) => `<div class="review-item">${explain(questionText(w.q), w.q)}${w.given ? `<s>${glue(w.given)}</s>` : ""}${answer(w.q, w.correct)}</div>`).join("")}</div></div>` : "";
+    }
+    function bindAgain() {
+      $("#again").onclick = () => { stopParty(); SPEECH.stop(); i = 0; score = 0; marks = []; wrong.length = 0; const sh = shuffle(items); items.length = 0; items.push(...sh); shell(); show(); window.scrollTo(0, 0); };
+    }
+
+    /* Ders tamamlandı. Resim testteki yerinden sahneye gelir, son boyası yükselir (.big);
+       rengi ekrana yayılırken kelimesi söylenir (.lit); sonra geri çekilip sokaktaki yerini görürüz (.rest).
+       Uzun hâli yalnızca ders ilk kez geçildiğinde oynar; bir dokunuş ya da tuş sona atlar. */
+    function celebrate(pct, msg, first) {
+      const [word, mean] = opts.word, art = word.slice(0, 3), long = first && !calm.matches;
+      const us = readyUnits(), at = us.indexOf(opts.unit), painted = us.filter((u) => isDone(u.id)).length;
+      const post = (id) => `<span class="post">${sign(LEVELS.find((l) => l.id === id), "sm")}<i></i></span>`;
+      const side = (from, to) => us.slice(Math.max(0, from), to).map((u) => {
+        const k = us.indexOf(u), before = us[k - 1];
+        return (k > 0 && before.level !== u.level ? post(before.level) : "") + (u === opts.unit ? "" : pic(unitPic(u)[0], paintOf(u.id)));
+      }).join("") + (to > us.length ? post(us[us.length - 1].level) : "");
+      const timers = [];
+      let over = false;
+      const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+      const draw = () => {
+        if (over) return;
+        main.innerHTML = `<section class="result pass ${long ? "big" : ""}" tabindex="-1" aria-label="Sonuç: %${pct}. ${esc(msg)}">
+          <div class="wrap"><div class="txt">
+            <p class="won" style="--n:${word.length}"><span lang="de">${glue(word)}</span></p>
+            <div class="told"><p class="won-tr"><button type="button" class="speak" data-say="${esc(word)}" data-pic=".ground .me .pic" aria-label="Dinle: ${esc(word)}">${ICON.speak}</button>${esc(mean)}</p>
+            <h1>${msg}</h1>
+            <p>${esc(opts.title)}: ${items.length} sorudan ${score} doğru, <b>%${pct}</b>.<br>${us.length} resimden <b>${painted} tanesi</b> boyandı.</p>
+            <div class="actions"><a class="btn btn-primary" href="${opts.nextHref}">${esc(opts.nextLabel)}</a><button type="button" class="btn" id="again">Tekrar dene</button></div></div></div></div>
+          <div class="ground" aria-hidden="true"><div class="side">${side(at - 10, at + 1)}</div><div class="me">${pic(word, pct)}</div><div class="side">${side(at + 1, at + 11)}</div></div>
+          </section>${review()}`;
+        window.scrollTo(0, 0);
+        bindAgain();
+        $(".result").focus({ preventScroll: true });
+      };
+      const me = () => $(".ground .me .pic");
+      const light = () => { $(".result").classList.add("field", art, "lit"); };
+      const rest = () => { $(".result").classList.add("rest"); document.removeEventListener("pointerdown", skip); document.removeEventListener("keydown", skip); };
+      const say = () => { act(me()); if (SPEECH.clip(word)) SPEECH.speak(word); };
+      const skip = (e) => { if (e.repeat || !$(".result")) return; timers.forEach(clearTimeout); paintTo(me(), 100); light(); rest(); };
+      stopParty = () => { over = true; timers.forEach(clearTimeout); document.removeEventListener("pointerdown", skip); document.removeEventListener("keydown", skip); };
+
+      const play = () => {
+        if (over) return;
+        paintTo(me(), 100);
+        if (!long) { light(); if (!calm.matches) later(() => act(me()), 700); return; }
+        const t = pct >= 100 ? 250 : 800; // tam puanda yükselecek boya kalmaz
+        later(() => { light(); say(); }, t);
+        later(rest, t + 1700);
+      };
+      if (long) { document.addEventListener("pointerdown", skip); document.addEventListener("keydown", skip); }
+      const from = $(".quiz-side .pic");
+      if (document.startViewTransition && from && !calm.matches) {
+        from.style.viewTransitionName = "won-pic";
+        const t = document.startViewTransition(() => { draw(); if (!over) me().style.viewTransitionName = "won-pic"; });
+        [t.ready, t.updateCallbackDone].forEach((x) => x.catch(() => {}));
+        t.finished.catch(() => {}).then(() => { if (over) return; me().style.viewTransitionName = ""; if (!$(".result.rest")) play(); });
+      } else { draw(); play(); }
     }
 
     shell();
@@ -1001,6 +1063,7 @@
     withPacks([u.level], () => runQuiz(main, {
       title: u.tr,
       word: unitPic(u),
+      unit: u,
       items: L.exercises.slice(),
       backHref: "#/ders/" + id,
       backLabel: "Derse dön",
