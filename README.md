@@ -7,7 +7,7 @@ It is a plain static site (HTML, CSS, JavaScript): no build step, no server, no 
 - **Dersler:** course map from A0 (beginner preparation) to B2 with a recommended next lesson. Each lesson has a picture that is painted as you answer correctly; 70% or higher completes it.
 - **Gramer:** every grammar rule from the lessons on one searchable page.
 - **Testler:** a quiz per lesson, an article drill (der/die/das), a mixed review test and a listening drill.
-- **Kartlar:** vocabulary flashcards with spaced repetition (Leitner boxes).
+- **Kartlar:** vocabulary flashcards with spaced repetition (Leitner boxes), in sets of 20 at most: started cards that are due come first, then new words in lesson order. An unfinished set is remembered in `sessionStorage` (`almanca-kart-seti`) until the tab is closed. Boxes and dates are saved only in the normal progress record.
 - **Pronunciation:** natural recordings of every word and sentence (`audio-a0.js`, `audio-a1.js`, `audio-a2.js`), made with the free Piper speech engine and the "Thorsten" German voice (CC0 licence). Packs load in the background, one after the other, and never hold up a page. Anything without a recording falls back to the browser's German voice; Settings lets you pick that voice.
 - Progress is saved in the browser's `localStorage`. Settings has export/import to move progress to another device.
 - Light/dark theme; on phones the main links sit in a bar at the bottom of the screen.
@@ -20,7 +20,12 @@ It is a plain static site (HTML, CSS, JavaScript): no build step, no server, no 
 - Right and wrong are never shown in green and red, because those colours belong to *das* and *die*. Right is yellow with a tick, wrong is a dashed outline with a cross. In the article drill only a right answer floods the scene with colour.
 - Motion shows something: a picture acts when its word is spoken, colour spreads from the right article, a tapped picture travels into its lesson. All of it is off under "reduce motion".
 - Every page ends on the street: all lesson pictures on one ground line, painted as far as the learner has got. It is hidden during tests.
-- German in lesson tables and answer options is recognised automatically (`langOf`, `germanGroup` in `app.js`), using words taken from the lessons. In lessons before the cases are taught, der/die/das are coloured automatically, except after a preposition ("aus der Türkei" is dative).
+- **All German text goes through `german()` in `app.js`.** It does two things:
+  - It keeps an article and its noun on one line, with a no-break space added when the text is shown. Don't put no-break spaces in the lesson files.
+  - It colours der/die/das only when it is the noun's own article, or *die* before a known plural. *die Wand* is red. *der Wand* (Dativ) stays plain, because blue would teach the wrong gender.
+- The noun list is built from the lessons and from `pictures.js`. Nouns that only appear inside sentences are listed by hand in `NOUNS`. A noun in neither place is coloured only in the lessons before the cases are taught, and never after a preposition.
+- Wrong examples (after ✗, up to ✓) are never coloured: colour only marks what is right. Questions and answer options are not coloured either, because that would give the answer away.
+- German in lesson tables and answer options is recognised automatically (`langOf`, `germanGroup`), using words taken from the lessons. German inside Turkish sentences (mistake boxes, hints, answer explanations) is found by `germanRuns`.
 - All tokens (colours, type scale, spacing) are at the top of `style.css`. Text meets WCAG AA in light and dark mode.
 
 ## Pictures
@@ -65,6 +70,7 @@ All files sit in one folder (no subfolders), so they can be uploaded from an iPa
 - `lessons-a0.js`: A0 beginner lessons (5 units) — how German works, words you know, spelling, survival phrases, grammar terms.
 - `lessons-a1.js`: A1 lessons (all 12 units complete).
 - `lessons-a2.js`: A2 lessons (all 10 units complete).
+- When a new level opens, also update the words "A0'dan A2'ye" on the first page (`welcome` in `app.js`).
 - To add a lesson, add `window.LESSONS["<unit id>"] = { ... }` in the same format; the unit becomes available automatically. Add its picture to `UNIT` in `pictures.js`.
 - For B1 and B2, create `lessons-b1.js` / `lessons-b2.js` and add a `<script>` tag for each in `index.html`.
 

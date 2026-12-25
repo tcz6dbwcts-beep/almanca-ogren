@@ -77,6 +77,134 @@
     return v.map((x, i) => (group ? x >= 0 : x === 1 && tokens(list[i]).length > 2));
   }
 
+  /* ───────────── Almanca metin ─────────────
+     Sayfadaki bütün Almanca buradan geçer: artikel isminden kopmaz, der/die/das isminin cinsiyetini gösteriyorsa boyanır.
+     İsimlerin artikelleri derslerden ve resimlerden toplanır; çoğullar hep "die" alır. */
+  const NOUNS = (() => {
+    const map = new Map();
+    const add = (art, noun) => map.set(noun, (map.get(noun) || new Set()).add(art));
+    const both = (de) => { const sp = splitArticle(de); if (sp) add(sp.art, sp.noun); };
+    allVocab().forEach((v) => { both(v.de); if (v.pl) both(v.pl); });
+    readyUnits().forEach((u) => LESSONS[u.id].exercises.forEach((e) => { e.unit = u.id; if (e.t === "art") add(e.a, e.n); }));
+    window.PICS.words.forEach(both);
+    /* Derslerin cümlelerinde geçen ama kelime listelerinde olmayan isimler */
+    Object.entries({
+      der: "Arzt Bahnhof Dübel Eisberg Film Föhn Frühling Kollege Kurs Laden Mai Mund Schalter Sommer Text Urlaub Zug",
+      die: "Arbeit Autobahn Bahn Flasche Freiheit Hände Leute Nacht Post Station Toilette Türkei Woche",
+      das: "Bild Dokument Essen Formular Geschenk Salz Schnitzel Wetter Zentrum"
+    }).forEach(([art, list]) => list.split(" ").forEach((n) => add(art, n)));
+    return map;
+  })();
+  /* Listede olmayan isimler yalnızca hâller (den, dem…) işlenmeden önceki derslerde boyanır, edattan sonra hiç:
+     "aus der Türkei" Dativ'dir, isim aslında "die Türkei". */
+  const EARLY = /^(a0-|a1-0[1-6])/;
+  const PREP = /(?:^|[^\p{L}])(?:aus|in|mit|bei|nach|zu|von|seit|an|auf|gegenüber|vor|hinter|über|unter|neben|zwischen|für|um|durch|gegen|ohne)[ \u00a0]$/iu;
+  const NOT_ADJ = /^(?:k?eine[nmrs]?|(?:m|d|s)eine[nmrs]?|(?:ihr|unser|eur)e[nmrs]?|viele|bitte|heute|habe|ohne)$/;
+  /* HTML'i harf harf okur; her harfin yerini ve renkli ya da Almanca bir etiketin içinde olup olmadığını tutar. */
+  function letters(html) {
+    const out = [], open = [];
+    for (const m of html.matchAll(/<(\/?)(\w+)[^>]*>|&#?\w+;|[^]/gu)) {
+      if (m[2]) {
+        const tag = m[2].toLowerCase();
+        if (/^(p|li|ul|ol|br|div|small|h\d)$/.test(tag)) out.push({ c: "\n", gap: true });
+        else if (m[1] && out.length) out[out.length - 1].closes = true;
+        if (m[1]) open.pop();
+        else if (tag !== "br") { const up = open[open.length - 1] || {}; open.push({ hue: up.hue || /g-d(er|ie|as)/.test(m[0]), de: up.de || tag === "i" || /lang=.de/.test(m[0]) }); }
+        continue;
+      }
+      const up = open[open.length - 1] || {}, ent = { "&nbsp;": "\u00a0", "&#39;": "'", "&quot;": '"', "&amp;": "&", "&lt;": "<", "&gt;": ">" }[m[0]];
+      out.push({ c: ent || (m[0].length > 1 ? "?" : m[0]), at: m.index, end: m.index + m[0].length, hue: up.hue, de: up.de });
+    }
+    return out;
+  }
+  /* Türkçe metnin içindeki Almanca parçaları bulur: önce bütün parça, olmazsa art arda gelen Almanca kelimeler. */
+  const WORDS = (() => {
+    const de = new Set(LEX.de), tr = new Set(LEX.tr), bare = (s) => tokens(String(s).replace(/<i>.*?<\/i>/g, " "));
+    readyUnits().forEach((u) => {
+      const L = LESSONS[u.id];
+      const read = (s) => { for (const m of String(s || "").matchAll(/<i>(.*?)<\/i>/g)) tokens(m[1]).forEach((w) => de.add(w)); };
+      [L.intro, ...(L.summary || [])].forEach(read);
+      [u.tr, L.intro, ...L.goals].forEach((s) => bare(s).forEach((w) => { if (!de.has(w)) tr.add(w); }));
+      L.sections.forEach((s) => { read(s.html); read(s.note); (s.rows || []).flat().forEach(read); });
+      L.exercises.forEach((e) => { if (e.t === "fill") tokens(e.q + " " + e.a.join(" ")).forEach((w) => { if (!tr.has(w)) de.add(w); }); if (e.h) tokens(e.h).forEach((w) => { if (!de.has(w)) tr.add(w); }); });
+    });
+    /* Yalnızca açıklamalarda geçen kelimeler */
+    "vierzig sechzehn siebzehn dreizehn sechszehn siebenzehn dreizig einkaufen anfangen fliegen liegen legen hängen stellen zumachen anrufen konnten worauf wen kalt besser schnellsten verstanden studiert geverstanden gestudiert meinem ie eu sch".split(" ").forEach((w) => { de.add(w); tr.delete(w); });
+    "nesne keskin düzensizdir saatle kaba durur ts".split(" ").forEach((w) => { tr.add(w); de.delete(w); });
+    /* İki dilde de aynı yazılanlar: komşularına uyar */
+    const both = new Set("akkusativ dativ nominativ genitiv perfekt konjunktiv superlativ komparativ partizip artikel umlaut film ankara paris berlin izmir ayşe".split(" "));
+    return { de, tr, both };
+  })();
+  function kindOf(word) {
+    const w = word.toLowerCase();
+    if (w.length < 2 || WORDS.both.has(w)) return 0;
+    if (/[ğışçâîû]/.test(w)) return -1;
+    if (WORDS.de.has(w)) return WORDS.tr.has(w) ? 0 : 1;
+    return WORDS.tr.has(w) ? -1 : /[äß]|sch|tz|ck|w/.test(w) ? 1 : 0;
+  }
+  function germanRuns(T) {
+    const runs = [];
+    for (const part of T.matchAll(/(?:[^✗✓→≠=():;,+"“”\n.!?]|[.!?](?!\s|$))+/g)) {
+      if (/→ ["“]$/.test(T.slice(0, part.index))) continue; // okunuş: → "tsayt"
+      const words = [...part[0].matchAll(/(?<![\p{L}'-])\p{L}+/gu)].map((w) => { const at = part.index + w.index, end = at + w[0].length; return { at, end, k: kindOf(w[0]), cut: T[end] === "'" }; }); // "sein'in": ek Türkçedir
+      const yes = words.filter((w) => w.k === 1).length;
+      if (!yes) continue;
+      if (yes >= words.length / 2 && words.every((w) => w.k >= 0 && !w.cut)) { const end = words[words.length - 1].end; runs.push([words[0].at, end + /^[.!?]*/.exec(T.slice(end))[0].length]); continue; }
+      for (let a = 0; a < words.length; a++) {
+        if (words[a].k !== 1) continue;
+        let b = a;
+        for (let k = a + 1; k < words.length && words[k].k >= 0 && !words[k - 1].cut; k++) if (words[k].k === 1) b = k;
+        runs.push([words[a].at, words[b].end]);
+        a = b;
+      }
+    }
+    return runs;
+  }
+  /* T'nin "at" yerindeki der/die/das, isminin kendi artikeli mi? (closes: hemen ardından bir etiket kapanıyor, örneğin <b>die</b>) */
+  function ownArticle(T, at, early, closes) {
+    const word = T.slice(at, at + 3), art = word.toLowerCase(), before = T.slice(0, at), after = T.slice(at + 3);
+    if (/✗[^✓\n]*$/.test(before)) return false; // yanlış örnek: renk yalnızca doğruyu gösterir
+    const n = /^[ \u00a0]((?:[a-zäöüß]+en?)[ \u00a0])?([A-ZÄÖÜ][\p{L}-]*)/u.exec(after); // araya bir sıfat girebilir: "der alte Mann"
+    const known = n && NOUNS.get(n[2]);
+    if (known) return known.has(art) && !(n[1] && NOT_ADJ.test(n[1].trim()));
+    if (!early || word !== art || PREP.test(before)) return false;
+    if (n) return !n[1];
+    /* Tek başına artikel. "… der." Türkçe "demek" fiili de olabilir. */
+    if (art === "der" && after[0] === "." && !/[→\/,(=:][ \u00a0]?$/.test(before)) return false;
+    return !!closes || /^(?: ?[;.,)\/]|[ \u00a0]→|\s*$|\n)/.test(after);
+  }
+  /* o.unit: ders, o.color: false ise yalnızca birleştirir, o.serif: Türkçe metindeki Almanca parçaları tırnaklı yazar */
+  function german(html, o = {}) {
+    html = String(html);
+    const L = letters(html), T = L.map((x) => x.c).join(""), early = EARLY.test(o.unit || "");
+    const put = [], insert = (at, text, rank, end = at) => put.push({ at, end, text, rank });
+    if (o.color !== false) for (const m of T.matchAll(/(?<![\p{L}\p{N}-])[Dd](?:er|ie|as)(?![\p{L}\p{N}-])/gu)) {
+      const a = L[m.index], z = L[m.index + 2];
+      if (a.hue || z.end - a.at !== 3 || !ownArticle(T, m.index, early, z.closes)) continue;
+      insert(a.at, `<span class="g-${m[0].toLowerCase()}">`, 2);
+      insert(z.end, "</span>", 5);
+    }
+    for (const m of T.matchAll(/(?<![\p{L}-])(?:[Dd](?:er|ie|as|en|em|es)|[Ee]in(?:e[nmrs]?)?)([ \u00a0])(?!(?:Ihr|Sie|Ihnen)\p{Ll}*(?!\p{L}))(?=[A-ZÄÖÜ]\p{L})/gu)) {
+      const sp = L[m.index + m[0].length - 1];
+      insert(sp.at, "\u00a0", 0, sp.end);
+    }
+    for (const m of T.matchAll(/[✗✓] /g)) { const sp = L[m.index + 1]; insert(sp.at, "\u00a0", 0, sp.end); } // işaret, örneğiyle aynı satırda kalsın
+    if (o.serif) germanRuns(T).forEach(([a, b]) => {
+      let depth = 0;
+      const tags = html.slice(L[a].at, L[b - 1].end).match(/<\/?\w+/g) || [];
+      const even = !L.slice(a, b).some((x) => x.de) && tags.every((t) => (depth += t[1] === "/" ? -1 : 1) >= 0) && !depth;
+      const wrap = (x, y) => { insert(L[x].at, '<span lang="de">', 3); insert(L[y].end, "</span>", 4); };
+      if (even) return wrap(a, b - 1);
+      for (let x = a; x < b; x++) { if (L[x].gap || L[x].de) continue; let y = x; while (y + 1 < b && !L[y + 1].gap && !L[y + 1].de && L[y + 1].at === L[y].end) y++; wrap(x, y); x = y; }
+    });
+    put.sort((a, b) => a.at - b.at || b.rank - a.rank); // aynı yerde: önce kapanan etiketler, sonra açılanlar
+    let out = "", k = 0;
+    put.forEach((p) => { out += html.slice(k, p.at) + p.text; k = p.end; });
+    return out + html.slice(k);
+  }
+  /* Etiketsiz kısa metin (resim adı, başlık, seçenek): yalnızca birleştirir */
+  const glue = (s) => german(esc(s), { color: false });
+
   /* ───────────── Kayıt (localStorage) ───────────── */
   const KEY = "almanca-progress-v1";
   let memoryStore = null; // localStorage kapalıysa
@@ -265,10 +393,6 @@
   const unitPic = (u) => PICS.unit(u.id) || ["das Buch", "kitap"]; // resmi seçilmemiş yeni dersler için
   const paintOf = (id) => { const b = lessonState(id).best || 0; return b >= 70 ? 100 : b; };
   const pic = (word, paint = 100) => PICS.draw(word, paint, paint >= 100 ? "full" : "");
-  /* Hâller (den, dem…) işlenmeden önceki derslerde der/die/das her yerde kendi rengindedir.
-     Edattan sonra boyanmaz: "aus der Türkei" Dativ'dir, isim aslında "die Türkei". */
-  const EARLY = /^(a0-|a1-0[1-6])/;
-  const tint = (html, id) => (EARLY.test(id || "") ? String(html).replace(/(<[^>]*>)|(?<![\p{L}-])(?<!\b(?:aus|in|mit|bei|nach|zu|von|seit|an|auf) )(der|die|das)(?= [A-ZÄÖÜ]| ?[;.,)\/]|\s*<\/|\s*$)/gu, (m, tag, art) => tag || `<span class="g-${art}">${art}</span>`) : html);
   /* Resmi kısa süre canlandır (saat döner, çay buharlanır, bisikletin tekerleri döner…) */
   function act(el) {
     if (!el || calm.matches) return;
@@ -411,6 +535,24 @@
     const t = today();
     return cardDeck().filter((v) => { const c = S.cards[v.de]; return !c || c.due <= t; });
   }
+  /* Kartlar 20'lik setlerle gelir: önce zamanı gelen eski kartlar, sonra ders sırasıyla yeni kelimeler.
+     Yarım kalan set sekme açık kaldıkça hatırlanır; kutular ve tarihler yalnızca asıl kayıtta durur. */
+  const SET = 20, SET_KEY = "almanca-kart-seti";
+  function keepSet(set) {
+    try { set ? sessionStorage.setItem(SET_KEY, JSON.stringify(set)) : sessionStorage.removeItem(SET_KEY); } catch (e) {}
+  }
+  function cardSet() {
+    const due = dueCards();
+    let old = null;
+    try { old = JSON.parse(sessionStorage.getItem(SET_KEY)); } catch (e) {}
+    if (old && old.day === today() && Array.isArray(old.words)) {
+      const left = old.words.map((w) => due.find((v) => v.de === w)).filter(Boolean);
+      if (left.length) return { left, size: old.words.length };
+    }
+    const begun = due.filter((v) => S.cards[v.de]).sort((a, b) => S.cards[a.de].due.localeCompare(S.cards[b.de].due));
+    const left = shuffle([...begun, ...due.filter((v) => !S.cards[v.de])].slice(0, SET));
+    return { left, size: left.length };
+  }
   function levelProgress(lv) {
     const total = lv.units.length;
     const done = lv.units.filter((u) => isDone(u.id)).length;
@@ -427,35 +569,41 @@
     const [word, mean] = unitPic(u), now = next && next.id === u.id;
     const state = isDone(u.id) ? `, tamamlandı, %${lessonState(u.id).best}` : now ? ", sıradaki ders" : "";
     return `<li><a class="stop ${word.slice(0, 3)} ${now ? "now" : ""}" data-unit="${u.id}" href="#/ders/${u.id}">
-      <span class="stand">${pic(word, paintOf(u.id))}</span><span class="w" lang="de" title="${esc(mean)}">${esc(word)}</span><span class="l">${esc(u.tr)}</span><span class="unseen">${u.level}, ünite ${u.num}${esc(state)}</span></a></li>`;
+      <span class="stand">${pic(word, paintOf(u.id))}</span><span class="w" lang="de" title="${esc(mean)}">${glue(word)}</span><span class="l">${esc(u.tr)}</span><span class="unseen">${u.level}, ünite ${u.num}${esc(state)}</span></a></li>`;
   }
   function frieze(next) {
     const open = LEVELS.filter((lv) => lv.units.some((u) => u.ready));
     const later = LEVELS.filter((lv) => !open.includes(lv));
     return `<div class="frieze" id="frieze" role="region" aria-label="Ders yolu"><ol class="track">
       ${open.map((lv) => `<li><a class="stop post" href="#/dersler#${lv.id}"><span class="stand">${sign(lv)}<span class="posts"></span></span></a></li>${lv.units.filter((u) => u.ready).map((u) => stop(u, next)).join("")}`).join("")}
-      ${later.length ? `<li><div class="stop crane der"><span class="stand">${pic("der Kran", 0)}</span><span class="w" lang="de">der Kran</span><span class="l">${later.map((l) => l.id).join(" ve ")} dersleri hazırlanıyor</span></div></li>` : ""}
+      ${later.length ? `<li><div class="stop crane der"><span class="stand">${pic("der Kran", 0)}</span><span class="w" lang="de">der\u00a0Kran</span><span class="l">${later.map((l) => l.id).join(" ve ")} dersleri hazırlanıyor</span></div></li>` : ""}
     </ol></div>`;
+  }
+  /* İlk ziyaret: önce site ve renk kuralı tanıtılır, sonra ilk ders. (Yeni bir seviye açılınca "A2'ye" sözünü güncelle.) */
+  function welcome(first) {
+    return `<div><h1>Almancayı renkleriyle öğren</h1><p class="sub">Türkçe konuşanlar için ${readyUnits().length} sesli ders, A0'dan A2'ye.</p>
+        <p class="rule">Almancada her ismin bir rengi var: <b class="g-der" lang="de">der</b> mavi, <b class="g-die" lang="de">die</b> kırmızı, <b class="g-das" lang="de">das</b> yeşil. Doğru cevap verdikçe resimler boyanır.</p></div>
+      <div class="key" aria-hidden="true">${[["der Apfel", "elma"], ["die Tür", "kapı"], ["das Buch", "kitap"]].map(([w, t]) => `<span class="${w.slice(0, 3)}"><b lang="de">${w.slice(0, 3)}</b><span class="stand">${pic(w)}</span><span class="t">${t}</span></span>`).join("")}</div>
+      <div class="hero-go"><a class="btn btn-primary" href="#/ders/${first.id}">İlk derse başla</a><span class="muted">${esc(first.tr)}, yaklaşık ${LESSONS[first.id].minutes} dakika</span></div>`;
   }
   function viewHome(main) {
     const next = nextLesson();
     const weak = weakLesson();
-    const due = dueCards().length;
+    const cards = cardSet().left.length, more = dueCards().length - cards;
     const started = Object.keys(S.lessons).length > 0;
     const doneCount = UNITS.filter((u) => isDone(u.id)).length;
     const known = Object.values(S.cards).filter((c) => c.box >= 4).length;
     const run = streak();
 
     const lead = next
-      ? `<h1>${esc(next.tr)}</h1><p class="de-title ${unitPic(next)[0].slice(0, 3)}" lang="de">${esc(next.de)}</p>
-         <div class="hero-go"><a class="btn btn-primary" href="#/ders/${next.id}">${started ? "Derse devam et" : "Derse başla"}</a>
-         <span class="muted">${started ? "Sıradaki ders" : "İlk dersin"}: ${next.level}, ünite ${next.num}. Yaklaşık ${LESSONS[next.id].minutes} dakika.</span></div>
-         ${started ? "" : `<p class="rule">Almancada her ismin bir rengi var: <b class="g-der">der</b> mavi, <b class="g-die">die</b> kırmızı, <b class="g-das">das</b> yeşil. Doğru cevap verdikçe resimler boyanır.</p>`}`
+      ? `<h1>${esc(next.tr)}</h1><p class="de-title ${unitPic(next)[0].slice(0, 3)}" lang="de">${glue(next.de)}</p>
+         <div class="hero-go"><a class="btn btn-primary" href="#/ders/${next.id}">Derse devam et</a>
+         <span class="muted">Sıradaki ders: ${next.level}, ünite ${next.num}. Yaklaşık ${LESSONS[next.id].minutes} dakika.</span></div>`
       : `<h1>Hazır olan bütün dersleri bitirdin</h1><p class="de-title">Yeni dersler eklenene kadar testler ve kelime kartlarıyla tekrar yapabilirsin.</p>
          <div class="hero-go"><a class="btn btn-primary" href="#/testler">Testlere git</a></div>`;
 
     const tasks = [];
-    if (due > 0) tasks.push(task("#/kartlar", pic("die Karte"), `${due} kelime kartını tekrar et`, "Kısa ve düzenli tekrar kelimeleri kalıcı yapar.", "~" + Math.max(2, Math.ceil(due / 8)) + " dk"));
+    if (cards) tasks.push(task("#/kartlar", pic("die Karte"), `${cards} kelime kartı`, more ? `Sonrasında ${more} kart daha bekliyor` : "Kısa ve düzenli tekrar kelimeleri kalıcı yapar.", "~" + Math.max(2, Math.ceil(cards / 8)) + " dk"));
     if (weak && (!next || weak.id !== next.id)) tasks.push(task(`#/ders/${weak.id}/test`, pic(unitPic(weak)[0], paintOf(weak.id)), `Pekiştir: ${weak.tr}`, `En iyi sonucun %${lessonState(weak.id).best}`, "Test"));
     tasks.push(task("#/test/artikel", `<span class="trio">${pic("der Apfel")}${pic("die Tür")}${pic("das Buch")}</span>`, "der, die, das?", "20 isimlik artikel antrenmanı", "~2 dk"));
     tasks.push(task("#/test/dinleme", pic("der Kopfhörer"), "Dinleme antrenmanı", "10 cümleyi dinle ve yaz", "~5 dk"));
@@ -463,9 +611,8 @@
     const last14 = Array.from({ length: 14 }, (_, k) => addDays(today(), k - 13));
     main.innerHTML = `
       <section class="hero">
-        <div class="wrap hero-text"><div>${lead}</div>
-          ${started ? "" : `<div class="key" aria-hidden="true">${[["der Apfel", "elma"], ["die Tür", "kapı"], ["das Buch", "kitap"]].map(([w, t]) => `<span class="${w.slice(0, 3)}"><b lang="de">${w.slice(0, 3)}</b>${pic(w)}<span>${t}</span></span>`).join("")}</div>`}
-          <div class="hero-nav" ${started ? "" : "hidden"}><button type="button" class="icon-btn" data-roll="-1" aria-label="Yolu geri kaydır">${ICON.left}</button><button type="button" class="icon-btn" data-roll="1" aria-label="Yolu ileri kaydır">${ICON.right}</button></div></div>
+        <div class="wrap hero-text ${started ? "" : "first"}">${started ? `<div>${lead}</div>` : welcome(next)}
+          <div class="hero-nav"><button type="button" class="icon-btn" data-roll="-1" aria-label="Yolu geri kaydır">${ICON.left}</button><button type="button" class="icon-btn" data-roll="1" aria-label="Yolu ileri kaydır">${ICON.right}</button></div></div>
         ${frieze(next)}
       </section>
       ${APP.hint()}
@@ -500,7 +647,7 @@
         return `<section class="level" id="lvl-${lv.id}" aria-label="${esc(lv.title)}">
           <div class="level-info"><h2 style="font:inherit">${ready ? sign(lv) : `<span class="sign off"><b>${lv.id}</b><span>${esc(levelName(lv))}</span></span>`}</h2><div><p>${esc(lv.desc)}</p><p class="count">${ready ? `${p.done} / ${p.total} tamamlandı` : "Hazırlanıyor"}</p></div></div>
           ${ready ? `<ol class="shelf">${lv.units.map((u) => unitTile(u, next)).join("")}</ol>`
-            : `<div class="soon"><details ${window.matchMedia("(max-width: 760px)").matches ? "" : "open"}><summary>Konuları gör</summary><ol>${lv.units.map((u) => `<li>${esc(u.tr)}<span lang="de">${esc(u.de)}</span></li>`).join("")}</ol></details>${lv === LEVELS.find((x) => !x.units.some((u) => u.ready)) ? `<div class="stand der" aria-hidden="true">${pic("der Kran", 0)}</div>` : ""}</div>`}
+            : `<div class="soon"><details ${window.matchMedia("(max-width: 760px)").matches ? "" : "open"}><summary>Konuları gör</summary><ol>${lv.units.map((u) => `<li>${esc(u.tr)}<span lang="de">${glue(u.de)}</span></li>`).join("")}</ol></details>${lv === LEVELS.find((x) => !x.units.some((u) => u.ready)) ? `<div class="stand der" aria-hidden="true">${pic("der Kran", 0)}</div>` : ""}</div>`}
         </section>`;
       }).join("")}</div>`;
     const anchor = location.hash.split("#")[2];
@@ -511,47 +658,42 @@
     if (!u.ready) return `<li><div class="unit"><span class="stand"></span><span class="txt"><span class="t">${esc(u.tr)}</span><span class="d" lang="de">${esc(u.de)}</span><span class="s muted">yakında</span></span></div></li>`;
     const st = lessonState(u.id), done = isDone(u.id), now = next && next.id === u.id;
     const status = done ? `Tamamlandı, %${st.best}` : now ? `<span class="mark">sıradaki</span>${st.best != null ? ` %${st.best}` : ""}` : st.best != null ? `En iyi sonucun %${st.best}` : "";
-    return `<li><a class="unit ${now ? "now" : ""}" data-unit="${u.id}" href="#/ders/${u.id}"><span class="stand">${pic(unitPic(u)[0], paintOf(u.id))}</span><span class="txt"><span class="w ${unitPic(u)[0].slice(0, 3)}" lang="de">${esc(unitPic(u)[0])}</span><span class="t">${u.num}. ${esc(u.tr)}</span><span class="d" lang="de">${esc(u.de)}</span><span class="s">${status}</span></span></a></li>`;
+    return `<li><a class="unit ${now ? "now" : ""}" data-unit="${u.id}" href="#/ders/${u.id}"><span class="stand">${pic(unitPic(u)[0], paintOf(u.id))}</span><span class="txt"><span class="w ${unitPic(u)[0].slice(0, 3)}" lang="de">${glue(unitPic(u)[0])}</span><span class="t">${u.num}. ${esc(u.tr)}</span><span class="d" lang="de">${glue(u.de)}</span><span class="s">${status}</span></span></a></li>`;
   }
 
   /* ───────────── Ders sayfası ───────────── */
   function renderSection(s, id) {
-    const title = s.title ? `<h2>${esc(s.title)}</h2>` : "";
+    const title = s.title ? `<h2>${glue(s.title)}</h2>` : "", de = (html) => german(keep(html), { unit: id });
     switch (s.type) {
       case "text":
-        return `<div class="block">${title}<div class="prose">${keep(s.html)}</div></div>`;
+        return `<div class="block">${title}<div class="prose">${de(s.html)}</div></div>`;
       case "tip":
-        return `<div class="block"><div class="callout tip"><h3>${ICON.tip}${esc(s.title || "İpucu")}</h3>${tint(keep(s.html), id)}</div></div>`;
+        return `<div class="block"><div class="callout tip"><h3>${ICON.tip}${glue(s.title || "İpucu")}</h3>${de(s.html)}</div></div>`;
       case "mistake":
-        return `<div class="block"><div class="callout mistake"><h3>${ICON.cross}${esc(s.title || "Sık yapılan hatalar")}</h3>${tint(keep(s.html), id)}</div></div>`;
+        return `<div class="block"><div class="callout mistake"><h3>${ICON.cross}${esc(s.title || "Sık yapılan hatalar")}</h3>${german(keep(s.html), { unit: id, serif: true })}</div></div>`;
       case "table": {
-        const de = s.head.map((_, k) => germanGroup(s.rows.map((r) => (/<i>/.test(r[k] || "") ? "" : r[k] || ""))));
-        return `<div class="block">${title}<div class="table-wrap"><table><thead><tr>${s.head.map((h) => (h ? `<th scope="col">${h}</th>` : "<td></td>")).join("")}</tr></thead><tbody>${s.rows.map((r, n) => `<tr>${r.map((c, k) => `<td${de[k] && de[k][n] ? ' lang="de"' : ""}>${tint(keep(c), id)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${s.note ? `<p class="note">${tint(keep(s.note), id)}</p>` : ""}</div>`;
+        const isDe = s.head.map((_, k) => germanGroup(s.rows.map((r) => (/<i>/.test(r[k] || "") ? "" : r[k] || ""))));
+        return `<div class="block">${title}<div class="table-wrap"><table><thead><tr>${s.head.map((h) => (h ? `<th scope="col"${langOf(h) === 1 && splitArticle(h) ? ' lang="de"' : ""}>${de(h)}</th>` : "<td></td>")).join("")}</tr></thead><tbody>${s.rows.map((r, n) => `<tr>${r.map((c, k) => `<td${isDe[k] && isDe[k][n] ? ' lang="de"' : ""}>${de(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${s.note ? `<p class="note">${de(s.note)}</p>` : ""}</div>`;
       }
       case "vocab":
-        return `<div class="block">${title}${vocabList(s.items)}</div>`;
+        return `<div class="block">${title}${vocabList(s.items, id)}</div>`;
       case "examples":
-        return `<div class="block">${title}<div class="examples">${s.items.map((e) => `<div class="example">${speakBtn(e.de)}<span><span class="de" lang="de">${esc(e.de)}</span><span class="tr">${esc(e.tr)}</span></span></div>`).join("")}</div></div>`;
+        return `<div class="block">${title}<div class="examples">${s.items.map((e) => `<div class="example">${speakBtn(e.de)}<span><span class="de" lang="de">${de(esc(e.de))}</span><span class="tr">${esc(e.tr)}</span></span></div>`).join("")}</div></div>`;
       default:
         return "";
     }
   }
-  function colorNoun(de) {
-    const sp = splitArticle(de);
-    if (/^(der|die|das)$/.test(de)) return `<span class="g-${de}">${de}</span>`;
-    return sp ? `<span class="g-${sp.art}">${sp.art}</span> ${esc(sp.noun)}` : esc(de);
-  }
   /* Resmi olan isimler resimli, diğerleri liste olarak gösterilir. */
-  function vocabList(items) {
+  function vocabList(items, id) {
     const shown = items.filter((v) => PICS.has(v.de));
     const drawn = shown.length >= 4 ? shown : [];
     const rest = items.filter((v) => !drawn.includes(v));
-    return (drawn.length ? `<div class="pic-vocab">${drawn.map((v) => `<button type="button" class="pv ${v.de.slice(0, 3)}" data-say="${esc(v.pl ? v.de + ". " + v.pl : v.de)}" title="Dinle"><span class="ear">${ICON.speak}</span>${pic(v.de)}<span class="de" lang="de">${colorNoun(v.de)}</span>${v.pl ? `<span class="pl" lang="de">${esc(v.pl)}</span>` : ""}<span class="tr">${esc(v.tr)}</span></button>`).join("")}</div>` : "")
-      + (rest.length ? `<div class="vocab">${rest.map(vocabItem).join("")}</div>` : "");
+    return (drawn.length ? `<div class="pic-vocab">${drawn.map((v) => `<button type="button" class="pv ${v.de.slice(0, 3)}" data-say="${esc(v.pl ? v.de + ". " + v.pl : v.de)}" title="Dinle"><span class="ear">${ICON.speak}</span>${pic(v.de)}<span class="de" lang="de" style="--n:${v.de.length}">${german(esc(v.de))}</span>${v.pl ? `<span class="pl" lang="de" style="--n:${v.pl.length}">${german(esc(v.pl))}</span>` : ""}<span class="tr">${esc(v.tr)}</span></button>`).join("")}</div>` : "")
+      + (rest.length ? `<div class="vocab">${rest.map((v) => vocabItem(v, id)).join("")}</div>` : "");
   }
-  function vocabItem(v) {
+  function vocabItem(v, id) {
     const say = v.pl ? v.de + ". " + v.pl : v.de;
-    return `<div class="vocab-item">${speakBtn(say)}<span><span class="de" lang="de">${colorNoun(v.de)}${v.pl ? ` <span class="pl">${esc(v.pl)}</span>` : ""}</span><span class="tr">${esc(v.tr)}</span></span></div>`;
+    return `<div class="vocab-item">${speakBtn(say)}<span><span class="de" lang="de">${german(esc(v.de), { unit: id })}${v.pl ? ` <span class="pl">${german(esc(v.pl))}</span>` : ""}</span><span class="tr">${esc(v.tr)}</span></span></div>`;
   }
 
   function viewLesson(main, id) {
@@ -574,18 +716,19 @@
       <header class="lesson-head field ${art} ${isDone(id) ? "done" : ""}"><div class="wrap">
         <div class="txt"><a class="back-link" href="#/dersler">${ICON.back} Dersler</a>
           <h1>${esc(u.tr)}</h1>
-          <p class="de-title" lang="de">${esc(u.de)}</p>
-          <ul class="goals">${L.goals.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
-          <p class="meta">${u.level}, ünite ${u.num}. Yaklaşık ${L.minutes} dakika.${isDone(id) ? ` Tamamlandı: %${lessonState(id).best}` : ""}</p></div>
-        <figure><figcaption><button type="button" class="speak" data-say="${esc(word)}" data-pic=".lesson-head .pic" aria-label="Dinle: ${esc(word)}">${ICON.speak}</button><span><b lang="de">${esc(word)}</b>${esc(mean)}</span></figcaption>${pic(word, paintOf(id))}</figure>
+          <p class="de-title" lang="de">${glue(u.de)}</p>
+          <ul class="goals">${L.goals.map((g) => `<li>${glue(g)}</li>`).join("")}</ul>
+          <p class="meta">${u.level}, ünite ${u.num}. Yaklaşık ${L.minutes} dakika.${isDone(id) ? ` Tamamlandı: %${lessonState(id).best}` : ""}</p>
+          <a class="btn head-test ${isDone(id) ? "btn-primary" : ""}" href="#/ders/${id}/test">${isDone(id) ? "Tekrar test et" : "Teste geç"} (${L.exercises.length} soru)</a></div>
+        <figure><figcaption><button type="button" class="speak" data-say="${esc(word)}" data-pic=".lesson-head .pic" aria-label="Dinle: ${esc(word)}">${ICON.speak}</button><span><b lang="de">${glue(word)}</b>${esc(mean)}</span></figcaption>${pic(word, paintOf(id))}</figure>
       </div></header>
       <div class="wrap lesson-body">
         <nav class="toc" aria-label="Bu derste">${parts.map((p) => `<button type="button" data-go="${p.k}">${esc(p.title)}</button>`).join("")}${L.summary ? `<button type="button" data-go="son">Kısaca</button>` : ""}</nav>
         <div>
           <details class="jump"><summary>Bu derste</summary>${parts.map((p) => `<button type="button" data-go="${p.k}">${esc(p.title)}</button>`).join("")}${L.summary ? `<button type="button" data-go="son">Kısaca</button>` : ""}</details>
-          <p class="intro">${keep(L.intro)}</p>
+          <p class="intro">${german(keep(L.intro), { unit: id })}</p>
           ${L.sections.map((s, k) => renderSection(s, id).replace('class="block"', `class="block" data-part="${k}"`)).join("")}
-          ${L.summary ? `<section class="block recap" data-part="son"><h2>Kısaca</h2><ol>${L.summary.map((x) => `<li>${tint(keep(x), id)}</li>`).join("")}</ol></section>` : ""}
+          ${L.summary ? `<section class="block recap" data-part="son"><h2>Kısaca</h2><ol>${L.summary.map((x) => `<li>${german(keep(x), { unit: id })}</li>`).join("")}</ol></section>` : ""}
           <div class="lesson-foot">
             <a class="btn btn-primary" href="#/ders/${id}/test">Alıştırmalara başla (${L.exercises.length} soru)</a>
           </div>
@@ -601,7 +744,15 @@
       $$("[data-part]").forEach((p) => io.observe(p));
       cleanup = () => io.disconnect();
     }
+    reachTables();
     setTimeout(() => act($(".lesson-head .pic")), 650);
+  }
+  /* Dar ekranda yana kayan tablolar klavyeyle de kaydırılabilsin */
+  function reachTables() {
+    $$(".table-wrap").forEach((t) => {
+      if (t.scrollWidth > t.clientWidth) { t.tabIndex = 0; t.setAttribute("role", "group"); t.setAttribute("aria-label", "Yana kayan tablo"); }
+      else ["tabindex", "role", "aria-label"].forEach((a) => t.removeAttribute(a));
+    });
   }
   function router404(main) { main.innerHTML = `<div class="wrap empty"><h1>Ders bulunamadı</h1><a class="btn btn-primary" href="#/dersler">Derslere dön</a></div>`; }
 
@@ -630,7 +781,7 @@
       main.innerHTML = `<div class="wrap quiz ${solo ? "solo" : ""}"><h1 class="unseen">${esc(opts.title)}: test</h1>
         <div class="quiz-top"><a class="back-link" href="${opts.backHref}">${ICON.back} ${esc(opts.backLabel)}</a>
           <div class="steps" aria-hidden="true">${items.map(() => "<i></i>").join("")}</div><span class="quiz-count"></span></div>
-        ${solo ? "" : `<aside class="quiz-side ${opts.word[0].slice(0, 3)}" aria-hidden="true"><div class="stand">${pic(opts.word[0], 0)}</div><p><b lang="de">${esc(opts.word[0])}</b><span>Her doğru cevapta boya biraz daha yükselir.</span></p></aside>`}
+        ${solo ? "" : `<aside class="quiz-side ${opts.word[0].slice(0, 3)}" aria-hidden="true"><div class="stand">${pic(opts.word[0], 0)}</div><p><b lang="de">${glue(opts.word[0])}</b><span>Her doğru cevapta boya biraz daha yükselir.</span></p></aside>`}
         <div class="q"><div class="q-head"></div><div class="q-body"></div></div></div>`;
     }
     function steps() {
@@ -644,12 +795,12 @@
       let top = "", body = "";
       if (q.t === "mc") {
         const de = germanGroup(q.o);
-        top = `<div class="q-text">${/___/.test(q.q) && langOf(q.q) === 1 ? esc(q.q).replace(/^([^(]*)(.*)$/, '<span lang="de">$1</span>$2') : esc(q.q)}</div>`;
-        body = `<div class="options">${q.o.map((o, k) => `<button type="button" class="option" data-k="${k}"><span class="k" aria-hidden="true">${k + 1}</span><span${de[k] ? ' lang="de"' : ""}>${esc(o)}</span>${ICON.check}</button>`).join("")}</div>`;
+        top = `<div class="q-text">${/___/.test(q.q) && langOf(q.q) === 1 ? glue(q.q).replace(/^([^(]*)(.*)$/, '<span lang="de">$1</span>$2') : glue(q.q)}</div>`;
+        body = `<div class="options">${q.o.map((o, k) => `<button type="button" class="option" data-k="${k}"><span class="k" aria-hidden="true">${k + 1}</span><span${de[k] ? ' lang="de"' : ""}>${glue(o)}</span>${ICON.check}</button>`).join("")}</div>`;
       } else if (q.t === "fill") {
         const parts = q.q.split("___");
-        body = `<div class="fill-line" lang="de">${esc(parts[0])}<input class="input inline" lang="de" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Cevap">${esc(parts[1] || "")}</div>
-          ${q.h ? `<div class="q-hint">${esc(q.h)}</div>` : ""}${umlautBar()}`;
+        body = `<div class="fill-line" lang="de">${glue(parts[0])}<input class="input inline" lang="de" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Cevap">${glue(parts[1] || "")}</div>
+          ${q.h ? `<div class="q-hint">${explain(q.h, q)}</div>` : ""}${umlautBar()}`;
       } else if (q.t === "order") {
         const words = shuffle(q.w);
         if (words.join(" ") === q.w.join(" ") && q.w.length > 1) words.reverse();
@@ -690,7 +841,7 @@
         marks[i] = ok;
         if (ok) { score++; if (!solo) { const p = $(".quiz-side .pic"); paintTo(p, (score / items.length) * 100); act(p); } } else wrong.push({ q, correct: correctText, given });
         steps(); $$(".steps i")[i]?.classList.add("at");
-        const extra = [note, q.ex || (q.t === "art" && articleHint(q.n, q.a, q.pl, ok)), q.t === "order" || q.t === "listen" ? q.tr : ""].filter(Boolean).map(esc).join("<br>");
+        const extra = [note && explain(note, q), q.ex ? explain(q.ex, q) : q.t === "art" ? articleHint(q.n, q.a, q.pl, ok) : "", q.t === "order" || q.t === "listen" ? esc(q.tr || "") : ""].filter(Boolean).join("<br>");
         /* Artikel sorusunda sonuç sahnede yazar; altta yalnızca ipucu kalır. */
         if (q.t === "art") $("#fb").innerHTML = `<p class="unseen">${ok ? "Doğru!" : "Yanlış. Doğru cevap:"} <span lang="de">${esc(correctText)}</span></p>${extra ? `<div class="feedback bad">${extra}</div>` : ""}`;
         else $("#fb").innerHTML = `<div class="feedback ${ok ? "ok" : "bad"}">
@@ -786,14 +937,14 @@
       const pass = !solo && pct >= 70;
       if (opts.onFinish) opts.onFinish(pct, score, items.length);
       markActive();
-      const msg = pct >= 90 ? "Harika! Bu konuya hâkimsin." : pct >= 70 ? "Güzel! Ders tamamlandı sayılır." : pct >= 50 ? "Fena değil. Dersi bir kez daha okuyup tekrar dene." : "Bu konuyu tekrar etmekte fayda var. Acele etme!";
+      const msg = pct >= 90 ? "Harika! Bu konuya hâkimsin." : pct >= 70 ? "Güzel! Ders tamamlandı." : pct >= 50 ? "Fena değil. Dersi bir kez daha okuyup tekrar dene." : "Bu konuyu tekrar etmekte fayda var. Acele etme!";
       const word = solo ? opts.pic : opts.word[0], art = word.slice(0, 3);
       main.innerHTML = `<section class="result ${pass ? "pass" : ""}" aria-label="Sonuç"><div class="wrap">
           <div class="txt"><div class="score">%${pct}</div><h1>${solo && pct >= 70 && pct < 90 ? "Güzel! İyi gidiyorsun." : msg}</h1>
             <p>${esc(opts.title)}: ${items.length} sorudan ${score} doğru.${pass ? " Resmin boyandı." : solo ? "" : " Resmin tamamı %70'te boyanır."}</p>
             <div class="actions">${pct < 70 ? `<button type="button" class="btn btn-primary" id="again">Tekrar dene</button>${solo ? "" : `<a class="btn" href="${opts.backHref}">Dersi oku</a>`}` : ""}${pct >= 70 || solo ? `<a class="btn ${pct >= 70 ? "btn-primary" : ""}" href="${opts.nextHref}">${esc(opts.nextLabel)}</a>` : ""}${pct >= 70 ? `<button type="button" class="btn" id="again">Tekrar dene</button>` : ""}</div></div>
           <div aria-hidden="true">${pic(word, solo ? 100 : pct)}</div></div></section>
-        ${wrong.length ? `<div class="wrap slim" style="padding-top:var(--s7)"><h2>Gözden geçir</h2><div style="margin-top:var(--s4)">${wrong.map((w) => `<div class="review-item">${esc(questionText(w.q))}${w.given ? `<s>${esc(w.given)}</s>` : ""}${answer(w.q, w.correct)}</div>`).join("")}</div></div>` : ""}`;
+        ${wrong.length ? `<div class="wrap slim" style="padding-top:var(--s7)"><h2>Gözden geçir</h2><div style="margin-top:var(--s4)">${wrong.map((w) => `<div class="review-item">${explain(questionText(w.q), w.q)}${w.given ? `<s>${glue(w.given)}</s>` : ""}${answer(w.q, w.correct)}</div>`).join("")}</div></div>` : ""}`;
       const p = $(".result .pic");
       if (pass) setTimeout(() => { $(".result")?.classList.add("field", art, "lit"); paintTo(p, 100); setTimeout(() => act(p), 900); }, calm.matches ? 0 : 450);
       else setTimeout(() => act(p), 400);
@@ -806,15 +957,24 @@
   }
   /* Çoktan seçmelide cevap Türkçe de olabilir; diğer sorularda hep Almancadır. */
   function answer(q, text, cls = "") {
-    return q.t === "mc" && !germanGroup(q.o)[q.o.indexOf(text)] ? `<b class="${cls}" style="font-family:var(--tr)">${esc(text)}</b>` : `<b class="${cls}" lang="de">${colorNoun(text)}</b>`;
+    if (q.t === "mc" && !germanGroup(q.o)[q.o.indexOf(text)]) return `<b class="${cls}" style="font-family:var(--tr)">${esc(text)}</b>`;
+    /* Boşluğa gelen artikel cümlesiyle birlikte okunur: "an der Wand" Dativ'dir, boyanmaz. */
+    if (/^(der|die|das)$/.test(text)) {
+      const at = (q.q || "").indexOf("___"), own = at < 0 || ownArticle(q.q.replace("___", text), at, EARLY.test(q.unit));
+      return `<b class="${cls} ${own ? "g-" + text : ""}" lang="de">${text}</b>`;
+    }
+    return `<b class="${cls}" lang="de">${german(esc(text), { unit: q.unit })}</b>`;
   }
+  /* Açıklama ve ipuçları: Türkçe cümlenin içindeki Almanca tırnaklı yazılır, artikeller boyanır. */
+  const explain = (text, q) => german(esc(text), { unit: q.unit, serif: true });
   /* Artikel ipucu: "Tahmin etmeye yardımcı ekler" tablosundaki kurallar, yalnızca doğru sonuç verdiklerinde. */
   function articleHint(noun, art, pl, ok) {
     const m = [[/(ung|heit|keit|schaft|ion|tät)$/, "die"], [/(chen|lein)$/, "das"], [/(ment|um)$/, "das"], [/(ling|ismus)$/, "der"]].find(([re, a]) => a === art && re.test(noun));
-    if (m) return `-${m[0].exec(noun)[1]} ile biten isimler ${art} alır.`;
-    if (/tag$|^Mittwoch$/.test(noun) && art === "der") return "Günler der alır.";
-    if (/e$/.test(noun) && art === "die") return "-e ile biten isimlerin çoğu die alır.";
-    return ok ? "" : `Bunun için bir kural yok. Artikeliyle birlikte ezberle: ${art} ${noun}${pl ? ", " + pl : ""}.`;
+    const a = `<b class="g-${art}" lang="de">${art}</b>`;
+    if (m) return `<span lang="de">-${m[0].exec(noun)[1]}</span> ile biten isimler ${a} alır.`;
+    if (/tag$|^Mittwoch$/.test(noun) && art === "der") return `Günler ${a} alır.`;
+    if (/e$/.test(noun) && art === "die") return `<span lang="de">-e</span> ile biten isimlerin çoğu ${a} alır.`;
+    return ok ? "" : `Bunun için bir kural yok. Artikeliyle birlikte ezberle: <span lang="de">${german(esc(art + " " + noun + (pl ? ", " + pl : "")))}</span>.`;
   }
   function questionText(q) {
     if (q.t === "mc") return q.q;
@@ -883,17 +1043,17 @@
         <div id="glist">${groups.map(({ lv, items }) => {
           const units = [...new Set(items.map((x) => x.u))];
           return `<section class="g-level" id="g-${lv.id}"><h2>${lv.id} ${esc(levelName(lv))}</h2>
-          ${items.length ? units.map((u) => { const [w] = unitPic(u); return `<div class="g-unit" id="gu-${u.id}"><a class="g-tile field ${w.slice(0, 3)}" href="#/ders/${u.id}" tabindex="-1" aria-hidden="true">${pic(w, paintOf(u.id))}</a><div><h3><a href="#/ders/${u.id}">${esc(u.tr)}</a></h3><p class="g-de" lang="de">${esc(u.de)}</p>
-            ${items.filter((x) => x.u === u).map(({ s }) => `<details class="g-item" data-search="${esc((s.title + " " + u.tr + " " + u.de).toLocaleLowerCase("tr"))}"><summary><span>${esc(s.title)}<span class="g-peek" lang="de">${tint(peek(s), u.id)}</span></span></summary><div class="g-body">${renderSection(Object.assign({}, s, { title: "" }), u.id)}</div></details>`).join("")}</div></div>`; }).join("")
+          ${items.length ? units.map((u) => { const [w] = unitPic(u); return `<div class="g-unit" id="gu-${u.id}"><a class="g-tile field ${w.slice(0, 3)}" href="#/ders/${u.id}" tabindex="-1" aria-hidden="true">${pic(w, paintOf(u.id))}</a><div><h3><a href="#/ders/${u.id}">${esc(u.tr)}</a></h3><p class="g-de" lang="de">${glue(u.de)}</p>
+            ${items.filter((x) => x.u === u).map(({ s }) => `<details class="g-item" data-search="${esc((s.title + " " + u.tr + " " + u.de).toLocaleLowerCase("tr"))}"><summary><span>${glue(s.title)}<span class="g-peek" lang="de">${german(peek(s), { unit: u.id })}</span></span></summary><div class="g-body">${renderSection(Object.assign({}, s, { title: "" }), u.id)}</div></details>`).join("")}</div></div>`; }).join("")
             : `<p class="muted">Bu seviyenin gramer konuları dersler eklendikçe burada görünecek.</p>`}</section>`;
         }).join("")}</div>
       </div></div></div>`;
     const inp = $("#gsearch");
     $$("[data-to]").forEach((b) => b.onclick = () => document.getElementById(b.dataset.to).scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }));
     inp.addEventListener("input", () => {
-      const low = (s) => s.toLocaleLowerCase("tr"), q = low(inp.value.trim());
+      const flat = (s) => s.replace(/\u00a0/g, " "), low = (s) => flat(s).toLocaleLowerCase("tr"), q = low(inp.value.trim());
       let n = 0;
-      $$(".g-item").forEach((d) => { const hit = !q || d.dataset.search.includes(q) || low(d.textContent).includes(q) || d.textContent.toLowerCase().includes(q); d.hidden = !hit; if (hit) n++; d.open = !!q && hit && q.length > 1; });
+      $$(".g-item").forEach((d) => { const hit = !q || d.dataset.search.includes(q) || low(d.textContent).includes(q) || flat(d.textContent).toLowerCase().includes(q); d.hidden = !hit; if (hit) n++; d.open = !!q && hit && q.length > 1; });
       $$(".g-unit").forEach((g) => { g.hidden = !$$(".g-item", g).some((d) => !d.hidden); });
       $$(".g-level").forEach((g) => { g.hidden = !!q && !$$(".g-unit", g).some((d) => !d.hidden); });
       $("#gcount").textContent = !q ? "" : n ? `${n} konu bulundu.` : "Sonuç yok. Daha kısa bir kelime dene, örneğin “artikel”.";
@@ -969,45 +1129,58 @@
         <div class="empty">${pic("die Karte", 0)}<h2>Henüz kartın yok</h2><p>Bir dersi açtığında o dersin kelimeleri buraya kendiliğinden eklenir.</p><a class="btn btn-primary" href="#/ders/${readyUnits()[0].id}">İlk derse git</a></div></div>`;
       return;
     }
-    let queue = shuffle(dueCards());
+    let queue, size, reviewed = 0, busy = false;
+    const begin = (set) => { queue = set.left; size = set.size; keepSet({ day: today(), words: [...Array(size - queue.length).fill(""), ...queue.map((v) => v.de)] }); };
+    begin(cardSet());
+    reviewed = size - queue.length; // yarım kalan set
     let dir = S.settings.cardDir || "de"; // de: Almanca → Türkçe, tr: Türkçe → Almanca
-    let reviewed = 0, busy = false;
+    const when = (box) => { const n = INTERVALS[box]; return n === 1 ? "yarın" : n + " gün sonra"; };
 
     function draw() {
       busy = false;
-      const box = [1, 2, 3, 4, 5].map((b) => deck.filter((v) => (S.cards[v.de]?.box || 1) === b).length);
+      const boxes = [1, 2, 3, 4, 5].map((b) => deck.filter((v) => (S.cards[v.de]?.box || 1) === b).length);
       const head = `<div class="page-head"><h1>Kelime kartları</h1><p>Bildiğin kartlar daha seyrek, bilmediklerin daha sık karşına çıkar.</p></div>
         <div class="row" style="margin-top:var(--s5)">
           <div class="seg" role="group" aria-label="Kart yönü">
             <button type="button" data-dir="de" aria-pressed="${dir === "de"}">Almancadan Türkçeye</button>
             <button type="button" data-dir="tr" aria-pressed="${dir === "tr"}">Türkçeden Almancaya</button>
-          </div><span class="spacer"></span><span class="muted">${deck.length} kart, ${queue.length} tekrar bekliyor</span>
+          </div><span class="spacer"></span>${queue.length ? `<span class="quiz-count" aria-label="Kart ${size - queue.length + 1} / ${size}">${size - queue.length + 1} / ${size}</span>` : ""}
         </div>`;
-      if (!queue.length) {
-        const top = Math.max(...box, 1);
-        main.innerHTML = `<div class="wrap slim">${head}<div class="empty"><h2>${reviewed ? "Bugünlük bu kadar!" : "Şu an tekrar edilecek kart yok"}</h2>
-          <p>${reviewed ? reviewed + " kart tekrar ettin. " : ""}Sonraki kartlar zamanı gelince burada olacak.</p>
-          <div class="row"><a class="btn btn-primary" href="#/dersler">Yeni ders aç</a><button type="button" class="btn" id="extra">Yine de tekrar et</button></div></div>
-          <h2>Kartların kutulara dağılımı</h2><ol class="boxes">${box.map((n, k) => `<li><span class="pile" style="--n:${n / top}" ${n ? "" : "hidden"}></span><span class="bin"></span><b>${n}</b>Kutu ${k + 1}</li>`).join("")}</ol>
-          <p class="muted" style="margin-top:var(--s5)">Kutu 1'deki kartlar her gün, kutu 5'tekiler ayda bir gelir. Bildiğin kart bir sonraki kutuya geçer.</p></div>`;
-        $("#extra").onclick = () => { queue = shuffle(deck).slice(0, 20); draw(); };
+      const rest = queue.length ? 0 : dueCards().length;
+      if (rest) {
+        main.innerHTML = `<div class="wrap slim">${head}<div class="empty set-end"><div class="stand die">${pic("die Karte")}</div><h2 tabindex="-1">${size} kart bitti.</h2>
+          <p>${rest} kart daha bekliyor. İstersen sonra da devam edebilirsin.</p>
+          <div class="row"><button type="button" class="btn btn-primary" id="more">${Math.min(SET, rest)} kart daha</button><a class="btn btn-ghost" href="#/">Bugünlük yeter</a></div></div></div>`;
+        $("#more").onclick = () => { begin(cardSet()); draw(); };
+        $(".set-end h2").focus({ preventScroll: true });
         bindDir();
         return;
       }
-      const v = queue[0], has = PICS.has(v.de);
-      const german = `<span class="big" lang="de">${colorNoun(v.de)}</span>`;
-      const plural = v.pl ? `<small lang="de">${esc(v.pl)}</small>` : "";
+      if (!queue.length) {
+        const top = Math.max(...boxes, 1);
+        main.innerHTML = `<div class="wrap slim">${head}<div class="empty"><h2>${reviewed ? "Bugünlük bu kadar!" : "Şu an tekrar edilecek kart yok"}</h2>
+          <p>${reviewed ? reviewed + " kart tekrar ettin. " : ""}Sonraki kartlar zamanı gelince burada olacak.</p>
+          <div class="row"><a class="btn btn-primary" href="#/dersler">Yeni ders aç</a><button type="button" class="btn" id="extra">Yine de tekrar et</button></div></div>
+          <h2>Kartların kutulara dağılımı</h2><ol class="boxes">${boxes.map((n, k) => `<li><span class="pile" style="--n:${n / top}" ${n ? "" : "hidden"}></span><span class="bin"></span><b>${n}</b>Kutu ${k + 1}</li>`).join("")}</ol>
+          <p class="muted" style="margin-top:var(--s5)">Kutu 1'deki kartlar her gün, kutu 5'tekiler ayda bir gelir. Bildiğin kart bir sonraki kutuya geçer.</p></div>`;
+        $("#extra").onclick = () => { queue = shuffle(deck).slice(0, SET); size = queue.length; draw(); };
+        bindDir();
+        return;
+      }
+      const v = queue[0], has = PICS.has(v.de), box = S.cards[v.de]?.box || 1;
+      const word = `<span class="big" lang="de">${german(esc(v.de), { unit: v.lesson })}</span>`;
+      const plural = v.pl ? `<small class="pl" lang="de">${german(esc(v.pl))}</small>` : "";
       /* Resim anlamı ele verir: Almanca sorulurken yalnızca arkada, Türkçe sorulurken önde ama boyasız. */
-      const front = dir === "de" ? german : `${has ? pic(v.de, 0) : ""}<span class="big">${esc(v.tr)}</span>`;
-      const back = dir === "de" ? `${has ? pic(v.de, 0) : ""}<span class="big">${esc(v.tr)}</span><span class="mid" lang="de">${colorNoun(v.de)}</span>${plural}` : `${has ? pic(v.de, 0) : ""}${german}${plural}<span class="muted">${esc(v.tr)}</span>`;
+      const front = dir === "de" ? word : `${has ? pic(v.de, 0) : ""}<span class="big">${esc(v.tr)}</span>`;
+      const back = dir === "de" ? `${has ? pic(v.de, 0) : ""}<span class="big">${esc(v.tr)}</span><span class="mid" lang="de">${german(esc(v.de), { unit: v.lesson })}</span>${plural}` : `${has ? pic(v.de, 0) : ""}${word}${plural}<span class="muted">${esc(v.tr)}</span>`;
       main.innerHTML = `<div class="wrap slim">${head}
         <div class="deck in ${queue.length < 2 ? "last" : ""}"><button type="button" class="flash-card" id="flip">
           <span class="face">${front}<small>Cevabı görmek için dokun ya da boşluk tuşuna bas</small></span>
           <span class="face back ${splitArticle(v.de) ? "field " + v.de.slice(0, 3) : ""}" id="back" aria-hidden="true">${back}</span></button><div class="under">${speakBtn(v.pl ? v.de + ". " + v.pl : v.de)}</div></div>
         <div class="flash-actions" id="rate" hidden>
-          <button type="button" class="btn" data-r="0">Bilemedim<small>yarın tekrar</small></button>
-          <button type="button" class="btn" data-r="1">Zorlandım<small>aynı kutu</small></button>
-          <button type="button" class="btn btn-primary" data-r="2">Bildim<small>sonraki kutu</small></button>
+          <button type="button" class="btn" data-r="0">Bilemedim<small>${when(1)}</small></button>
+          <button type="button" class="btn" data-r="1">Zorlandım<small>${when(box)}</small></button>
+          <button type="button" class="btn btn-primary" data-r="2">Bildim<small>${when(Math.min(5, box + 1))}</small></button>
         </div>
         <p class="unseen" role="status" id="told"></p></div>`;
       if (dir === "tr") $(".under").hidden = true;
@@ -1138,7 +1311,7 @@
       f.text().then((txt) => {
         const data = JSON.parse(txt);
         if (!data || data.v !== 1 || typeof data.lessons !== "object") throw new Error("format");
-        S = sanitizeImport(data); save(); applyTheme();
+        S = sanitizeImport(data); save(); keepSet(null); applyTheme();
         toast("İlerleme yüklendi.");
         viewSettings(main);
       }).catch(() => toast("Bu dosya okunamadı. Bu siteden indirilen bir yedek dosyası seç."));
@@ -1151,7 +1324,7 @@
         setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "İlerlemeyi sıfırla"; } }, 5000);
         return;
       }
-      const keep = S.settings; S = blankState(); S.settings = keep; save();
+      const keep = S.settings; S = blankState(); S.settings = keep; save(); keepSet(null);
       toast("İlerleme sıfırlandı."); viewSettings(main);
     };
   }
@@ -1205,5 +1378,8 @@
   applyTheme();
   $("#logo").innerHTML = pic("der Apfel");
   window.addEventListener("hashchange", router);
+  window.addEventListener("resize", reachTables);
+  document.addEventListener("toggle", reachTables, true); // Gramer'de konu açılınca
+  document.fonts?.ready.then(reachTables);
   router();
 })();
