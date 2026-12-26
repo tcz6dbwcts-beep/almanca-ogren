@@ -493,7 +493,7 @@
     if (hide) return;
     f.innerHTML = `<div class="wrap"><p class="foot-line"><b>${us.length} resimden ${done} tanesi</b> boyandı.</p>
       <ol class="street">${us.map((u) => `<li><a data-unit="${u.id}" href="#/ders/${u.id}" title="${esc(unitPic(u)[0] + ": " + u.tr)}">${pic(unitPic(u)[0], paintOf(u.id))}<span class="unseen">${esc(u.tr)}</span></a></li>`).join("")}</ol>
-      <div class="foot-end"><p>İlerlemen yalnızca bu tarayıcıda saklanır. <a href="#/ayarlar">Yedek al ya da başka cihaza taşı</a></p><p>Almanca ses: elevenlabs.io</p></div></div>`;
+      <div class="foot-end"><p>İlerlemen yalnızca bu tarayıcıda saklanır. <a href="#/ayarlar">Yedek al ya da başka cihaza taşı</a></p><p>Almanca ses: Google Gemini</p></div></div>`;
   }
 
   /* ───────────── Uygulama gibi kullanma ─────────────
