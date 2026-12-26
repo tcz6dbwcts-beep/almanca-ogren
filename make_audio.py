@@ -9,9 +9,8 @@ Only new or changed texts cost credits: clips are reused from the audio-*.js fil
 """
 import base64, glob, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
-MODEL = os.environ.get("ELEVENLABS_MODEL", "eleven_turbo_v2_5")  # accepts language_code
+MODEL = os.environ.get("ELEVENLABS_MODEL", "eleven_v3")  # must accept language_code
 FORMAT = "mp3_44100_64"
-SPEED = 0.92  # slightly slower than natural speed: clearer for beginners
 
 texts_path, voice, out_dir = sys.argv[1:4]
 only = int(sys.argv[sys.argv.index("--only") + 1]) if "--only" in sys.argv else None
@@ -20,8 +19,7 @@ key = os.environ.get("ELEVENLABS_API_KEY", "set-by-proxy")
 texts = json.load(open(texts_path, encoding="utf-8"))
 os.makedirs(out_dir, exist_ok=True)
 os.makedirs(".audio-cache", exist_ok=True)
-SETTINGS = {"model_id": MODEL, "language_code": "de",  # single words must not be read as English
-            "voice_settings": {"stability": 0.6, "similarity_boost": 0.8, "speed": SPEED}}
+SETTINGS = {"model_id": MODEL, "language_code": "de"}  # single words must not be read as English
 # Written into each pack: clips are only reused if they were made with exactly these settings.
 STAMP = "ayar:" + hashlib.sha256(json.dumps([voice, FORMAT, SETTINGS], sort_keys=True).encode()).hexdigest()[:16]
 saved, new = {}, 0
