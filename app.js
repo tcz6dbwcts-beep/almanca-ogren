@@ -305,7 +305,7 @@
     loadPack(level) {
       if (!level) return Promise.resolve();
       const id = level.toLowerCase();
-      if (!["a0", "a1", "a2"].includes(id)) return Promise.resolve(); // B1 henüz kaydedilmedi: tarayıcının sesi
+      if (!["a0", "a1", "a2", "b1"].includes(id)) return Promise.resolve(); // kaydı olmayan seviye: tarayıcının sesi
       if (!this.packs[id]) {
         /* Dosyalar sırayla iner: ilk gereken önce hazır olur. */
         this.loading++;
