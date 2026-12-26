@@ -1,8 +1,131 @@
 /* B1 dersleri. Bölüm ve alıştırma türleri lessons-a1.js dosyasının başında anlatılır.
    Kaynaklar (kelimeler ve çekimler buradan kontrol edildi, metin kopyalanmadı):
      kelimeler → Goethe-Zertifikat B1 Wortliste
-     ilgi zamirinin çekimi → de.wiktionary.org, "der" maddesi (Relativpronomen) */
+     ilgi zamirinin çekimi → de.wiktionary.org, "der" maddesi (Relativpronomen)
+     b1-01 fiil çekimleri (Präteritum, Perfekt) → DWDS (dwds.de) */
 window.LESSONS = window.LESSONS || {};
+
+/* ───────────────────────── 1. Bütün fiillerde Präteritum ───────────────────────── */
+window.LESSONS["b1-01"] = {
+  minutes: 40,
+  goals: [
+    "Hikâye ve haber dilindeki geçmiş zamanı (Präteritum) tanımak ve kurmak",
+    "Düzenli fiilleri -te ile çekmek: ich lebte, du lebtest",
+    "En sık düzensiz biçimleri bilmek: ging, kam, sah, fand"
+  ],
+  intro:
+    "Masal, roman ya da gazete haberi okurken <i>Er ging</i>, <i>sie sah</i> gibi biçimlerle karşılaşırsın. Bu <b>Präteritum</b>'dur. Konuşurken geçmişi çoğunlukla Perfekt ile anlatırsın, yazarken ise Präteritum çok kullanılır. <i>war, hatte</i> ve modal fiiller A2'de vardı; şimdi sıra bütün fiillerde.",
+  sections: [
+    {
+      type: "text",
+      grammar: true,
+      title: "Ne zaman Präteritum?",
+      html:
+        "<p>Anlam Perfekt ile aynıdır, fark kullanıldığı yerdedir.</p>" +
+        "<p><b>Yazıda</b> (hikâye, masal, haber, rapor): <i>Er <b>öffnete</b> die Tür.</i> (Kapıyı açtı.)</p>" +
+        "<p><b>Konuşmada</b> çoğunlukla Perfekt: <i>Er <b>hat</b> die Tür <b>geöffnet</b>.</i></p>"
+    },
+    {
+      type: "table",
+      grammar: true,
+      title: "Düzenli ve düzensiz çekim",
+      head: ["Kişi", "leben (düzenli)", "arbeiten (kök -t ile biter)", "gehen (düzensiz)"],
+      rows: [
+        ["ich", "lebte", "arbeit<b>e</b>te", "ging"],
+        ["du", "lebtest", "arbeit<b>e</b>test", "gingst"],
+        ["er / sie / es", "lebte", "arbeit<b>e</b>te", "ging"],
+        ["wir", "lebten", "arbeit<b>e</b>ten", "gingen"],
+        ["ihr", "lebtet", "arbeit<b>e</b>tet", "gingt"],
+        ["sie / Sie", "lebten", "arbeit<b>e</b>ten", "gingen"]
+      ],
+      note: "<b>ich</b> ve <b>er/sie/es</b> her zaman aynıdır. Düzensiz fiilde bu iki biçim ek almaz: <i>ich ging, er ging</i>. Kök t ya da d ile bitiyorsa araya e girer (<i>wartete</i>); <i>öffnete</i> de böyledir."
+    },
+    {
+      type: "table",
+      grammar: true,
+      title: "Ezberlenecek düzensiz biçimler",
+      head: ["Mastar", "Präteritum (er/sie)", "Perfekt", "Anlamı"],
+      rows: [
+        ["gehen", "ging", "ist gegangen", "gitmek"],
+        ["kommen", "kam", "ist gekommen", "gelmek"],
+        ["fahren", "fuhr", "ist gefahren", "(araçla) gitmek"],
+        ["bleiben", "blieb", "ist geblieben", "kalmak"],
+        ["sehen", "sah", "hat gesehen", "görmek"],
+        ["finden", "fand", "hat gefunden", "bulmak"],
+        ["geben", "gab", "hat gegeben", "vermek"],
+        ["nehmen", "nahm", "hat genommen", "almak"],
+        ["stehen", "stand", "hat gestanden", "ayakta durmak"],
+        ["sprechen", "sprach", "hat gesprochen", "konuşmak"],
+        ["schreiben", "schrieb", "hat geschrieben", "yazmak"],
+        ["rufen", "rief", "hat gerufen", "seslenmek, çağırmak"]
+      ],
+      note: "<i>fahren</i> nesne alırsa Perfekt'te haben kullanır: <i>Ich habe das Auto gefahren.</i>"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "Karışık fiiller ve ayrılabilen fiiller",
+      html:
+        "<p>Bazı fiillerde hem sesli harf değişir hem -te gelir: <i>denken → <b>dachte</b>, bringen → <b>brachte</b>, kennen → <b>kannte</b>, wissen → <b>wusste</b></i>.</p>" +
+        "<p>Ayrılabilen fiilde ön ek yine sona gider: <i>Der Zug <b>kam</b> spät <b>an</b>.</i> (Tren geç vardı.)</p>"
+    },
+    {
+      type: "examples",
+      title: "Kısa bir masal",
+      items: [
+        { de: "Es war einmal ein König, der in einer alten Burg lebte.", tr: "Bir varmış bir yokmuş, eski bir kalede yaşayan bir kral varmış." },
+        { de: "Eines Tages ging er allein in den Wald.", tr: "Bir gün tek başına ormana gitti." },
+        { de: "Dort sah er ein kleines Haus und klopfte an die Tür.", tr: "Orada küçük bir ev gördü ve kapıyı çaldı." },
+        { de: "Niemand antwortete, aber die Tür stand offen.", tr: "Kimse cevap vermedi ama kapı açıktı." },
+        { de: "Am Abend kam er wieder nach Hause.", tr: "Akşam yine eve geldi." }
+      ]
+    },
+    {
+      type: "vocab",
+      title: "Hikâye anlatırken",
+      items: [
+        { de: "die Burg", tr: "kale", pl: "die Burgen" },
+        { de: "der König", tr: "kral", pl: "die Könige" },
+        { de: "das Märchen", tr: "masal", pl: "die Märchen" },
+        { de: "das Dorf", tr: "köy", pl: "die Dörfer" },
+        { de: "der Bericht", tr: "haber, rapor", pl: "die Berichte" },
+        { de: "das Erlebnis", tr: "yaşanan olay, deneyim", pl: "die Erlebnisse" },
+        { de: "erzählen", tr: "anlatmak" },
+        { de: "plötzlich", tr: "aniden" },
+        { de: "damals", tr: "o zamanlar" }
+      ]
+    },
+    {
+      type: "mistake",
+      title: "Sık yapılan hatalar",
+      html:
+        "<p>✗ Er gingte nach Hause. &nbsp; ✓ Er <b>ging</b> nach Hause.</p>" +
+        "<p>✗ Ich fande den Film gut. &nbsp; ✓ Ich <b>fand</b> den Film gut.</p>" +
+        "<p>✗ Sie arbeitte dort. &nbsp; ✓ Sie <b>arbeitete</b> dort.</p>" +
+        "<p>✗ Der Zug ankam spät. &nbsp; ✓ Der Zug <b>kam</b> spät <b>an</b>.</p>"
+    }
+  ],
+  summary: [
+    "Yazıda (hikâye, haber) Präteritum, konuşmada çoğunlukla Perfekt.",
+    "Düzenli: kök + <b>-te</b> (t/d ile biten kökte <b>-ete</b>).",
+    "Düzensizde ich ve er/sie/es ek almaz: <i>ging, kam, sah</i>.",
+    "Karışık: <i>dachte, brachte, kannte, wusste</i>."
+  ],
+  exercises: [
+    { t: "mc", q: "Präteritum en çok nerede kullanılır?", o: ["Arkadaşla sohbette", "Masal ve haber metninde", "Rica cümlelerinde"], a: 1, ex: "Yazılı anlatımın geçmiş zamanıdır." },
+    { t: "mc", q: "Er ___ lange in diesem Dorf. (leben)", o: ["lebte", "lebtet", "lebt"], a: 0, ex: "Düzenli fiil, er → lebte." },
+    { t: "fill", q: "Wir ___ damals in einer Bank. (arbeiten)", a: ["arbeiteten"], h: "O zamanlar bir bankada çalışıyorduk.", ex: "Kök -t ile biter: arbeit + e + ten." },
+    { t: "fill", q: "Er ___ allein nach Hause. (gehen)", a: ["ging"], h: "Eve tek başına gitti.", ex: "gehen → ging; er için ek yok." },
+    { t: "mc", q: "Ich ___ den Film sehr gut. (finden)", o: ["fande", "findete", "fand"], a: 2, ex: "finden → fand." },
+    { t: "fill", q: "Plötzlich ___ sie einen Hund. (sehen)", a: ["sah"], h: "Aniden bir köpek gördü.", ex: "sehen → sah." },
+    { t: "fill", q: "Die Kinder ___ spät nach Hause. (kommen)", a: ["kamen"], h: "Çocuklar eve geç geldi.", ex: "kommen → kam; çoğul: kamen." },
+    { t: "mc", q: "Das ___ ich nicht. (wissen)", o: ["wisste", "wusste", "weißte"], a: 1, ex: "Karışık fiil: wissen → wusste." },
+    { t: "mc", q: "Der Zug ___ um acht Uhr ___ . (ankommen)", o: ["ankam / –", "kam / an", "kommte / an"], a: 1, ex: "Ön ek sona gider: kam … an." },
+    { t: "order", w: ["Der", "König", "lebte", "in", "einer", "alten", "Burg"], a: ["Der König lebte in einer alten Burg"], tr: "Kral eski bir kalede yaşıyordu." },
+    { t: "order", w: ["Sie", "schrieb", "ihrer", "Mutter", "einen", "Brief"], a: ["Sie schrieb ihrer Mutter einen Brief"], tr: "Annesine bir mektup yazdı." },
+    { t: "listen", de: "Niemand wusste, wo er war.", tr: "Kimse onun nerede olduğunu bilmiyordu.", p: "Duyduğun cümleyi yaz." }
+  ]
+};
 
 /* ───────────────────────── 2. İlgi cümleleri ───────────────────────── */
 window.LESSONS["b1-02"] = {

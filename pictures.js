@@ -12,6 +12,7 @@
   "use strict";
   const P = {
     /* ── Derslerin resimleri ── */
+    "die Burg": "b r 24 82 44 108;b r 132 82 44 108;a x 24 68 12 18 3 1 16 0;a x 132 68 12 18 3 1 16 0;c r 68 112 64 78;a x 68 100 12 16 3 1 26 0;a p M84 190v-30q0-18 16-18t16 18v30z;d x 39 108 14 22 2 1 108 0;n p M100 112V52;b p M100 52h34l-10 11 10 11h-34z",
     "der Koffer": "g wig 100 190;a p M76 62V40q0-12 12-12h24q12 0 12 12v22h-12V40H88v22z;b r 22 58 156 126 16;a r 50 58 14 126;a r 136 58 14 126;d r 78 106 44 32 4;n p M87 118h26M87 128h16;c c 100 80 9;a r 36 180 24 10 3;a r 140 180 24 10 3;/",
     "das Taxi": "c r 82 58 36 18 5;b p M10 156v-28q0-12 14-15l28-5 24-31q5-7 15-7h34q11 0 17 8l25 30 15 4q12 3 12 15v29q0 8-8 8H18q-8 0-8-8z;d p M66 108l19-25q3-4 8-4h5v29z;d p M108 79h17q6 0 10 5l19 24h-46z;a x 56 118 11 11 4 1 22 0;c x 67 129 11 11 4 1 22 0;c r 178 122 14 12 4;g spin 52 166;a c 52 166 24;d c 52 166 10;n p M52 157v18M43 166h18;/;g spin 148 166;a c 148 166 24;d c 148 166 10;n p M148 157v18M139 166h18;/",
     "die Tafel": "c p M50 136l-20 54h16l20-54zM150 136l20 54h-16l-20-54z;b r 12 24 176 116 8;a r 26 38 148 88 3;g draw;t p M46 108l20-52 20 52M53 90h26;t p M142 82a17 17 0 1 0 0 18M143 72v38;/;c r 26 138 148 9 3;d r 118 131 26 8 3",
@@ -136,7 +137,7 @@
     "a1-04": ["der Apfel", "elma"], "a1-05": ["das Haus", "ev"], "a1-06": ["die Eisenbahn", "tren"],
     "a1-07": ["der Tee", "çay"], "a1-08": ["die Uhr", "saat"], "a1-09": ["das Fahrrad", "bisiklet"],
     "a1-10": ["der Stammbaum", "soy ağacı"], "a1-11": ["die Straßenbahn", "tramvay"], "a1-12": ["das Foto", "fotoğraf"],
-    "b1-02": ["die Brücke", "köprü"],
+    "b1-01": ["die Burg", "kale"], "b1-02": ["die Brücke", "köprü"],
     "a2-01": ["der Dinosaurier", "dinozor"], "a2-02": ["die Katze", "kedi"], "a2-03": ["der Regenschirm", "şemsiye"],
     "a2-04": ["die Badewanne", "küvet"], "a2-05": ["das Hochhaus", "gökdelen"], "a2-06": ["der Farbeimer", "boya kovası"],
     "a2-07": ["das Megafon", "megafon"], "a2-08": ["die Haltestelle", "durak"], "a2-09": ["der Blumenstrauß", "çiçek buketi"],
