@@ -3,7 +3,7 @@
    Ses, yazı tipi ve simgeler: önce kayıtlı kopya; yenisi varsa arkadan indirilir ve bir sonraki açılışta kullanılır.
    Yeni sürüm yayınlarken burada bir şey değiştirmek gerekmez. Yeni bir dosya eklenirse aşağıdaki listelere yaz. */
 const CACHE = "almanca";
-const CORE = ["./", "index.html", "style.css", "app.js", "pictures.js", "course.js", "lessons-a0.js", "lessons-a1.js", "lessons-a2.js", "manifest.webmanifest"];
+const CORE = ["./", "index.html", "style.css", "app.js", "pictures.js", "course.js", "lessons-a0.js", "lessons-a1.js", "lessons-a2.js", "lessons-b1.js", "manifest.webmanifest"];
 const HEAVY = ["font-tr.woff2", "font-tr-ext.woff2", "font-de.woff2", "font-de-ext.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "audio-a0.js", "audio-a1.js", "audio-a2.js"];
 const WAIT = 3000; // ms: bu kadar bekledikten sonra kayıtlı kopya gösterilir
 

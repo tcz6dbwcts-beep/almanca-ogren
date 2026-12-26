@@ -305,6 +305,7 @@
     loadPack(level) {
       if (!level) return Promise.resolve();
       const id = level.toLowerCase();
+      if (!["a0", "a1", "a2"].includes(id)) return Promise.resolve(); // B1 henüz kaydedilmedi: tarayıcının sesi
       if (!this.packs[id]) {
         /* Dosyalar sırayla iner: ilk gereken önce hazır olur. */
         this.loading++;
@@ -581,7 +582,7 @@
   }
   /* İlk ziyaret: önce site ve renk kuralı tanıtılır, sonra ilk ders. (Yeni bir seviye açılınca "A2'ye" sözünü güncelle.) */
   function welcome(first) {
-    return `<div><h1>Almancayı renkleriyle öğren</h1><p class="sub">Türkçe konuşanlar için ${readyUnits().length} sesli ders, A0'dan A2'ye.</p>
+    return `<div><h1>Almancayı renkleriyle öğren</h1><p class="sub">Türkçe konuşanlar için ${readyUnits().length} sesli ders, A0'dan B1'e.</p>
         <p class="rule">Almancada her ismin bir rengi var: <b class="g-der" lang="de">der</b> mavi, <b class="g-die" lang="de">die</b> kırmızı, <b class="g-das" lang="de">das</b> yeşil. Doğru cevap verdikçe resimler boyanır.</p></div>
       <div class="key" aria-hidden="true">${[["der Apfel", "elma"], ["die Tür", "kapı"], ["das Buch", "kitap"]].map(([w, t]) => `<span class="${w.slice(0, 3)}"><b lang="de">${w.slice(0, 3)}</b><span class="stand">${pic(w)}</span><span class="t">${t}</span></span>`).join("")}</div>
       <div class="hero-go"><a class="btn btn-primary" href="#/ders/${first.id}">İlk derse başla</a><span class="muted">${esc(first.tr)}, yaklaşık ${LESSONS[first.id].minutes} dakika</span></div>`;

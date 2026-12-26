@@ -75,8 +75,9 @@ All files sit in one folder (no subfolders), so they can be uploaded from an iPa
 - `lessons-a0.js`: A0 beginner lessons (5 units) — how German works, words you know, spelling, survival phrases, grammar terms.
 - `lessons-a1.js`: A1 lessons (all 12 units complete).
 - `lessons-a2.js`: A2 lessons (all 10 units complete).
-- When a new level opens, also update the words "A0'dan A2'ye" on the first page (`welcome` in `app.js`).
+- `lessons-b1.js`: B1 lessons (so far unit 2, relative clauses). No recordings yet: the browser voice is used. After recording `audio-b1.js`, add `"b1"` to the list in `loadPack` (`app.js`) and the file to `HEAVY` in `sw.js`.
+- When a new level opens, also update the words "A0'dan B1'e" on the first page (`welcome` in `app.js`).
 - To add a lesson, add `window.LESSONS["<unit id>"] = { ... }` in the same format; the unit becomes available automatically. Add its picture to `UNIT` in `pictures.js`.
-- For B1 and B2, create `lessons-b1.js` / `lessons-b2.js` and add a `<script>` tag for each in `index.html`.
+- For B2, create `lessons-b2.js`, add a `<script>` tag in `index.html` and list it in `sw.js`.
 
 The format of sections and exercise types is documented at the top of `lessons-a1.js`. Each lesson can also have `summary` (the recap shown at the end) and each question an `ex` (the explanation shown after answering).
