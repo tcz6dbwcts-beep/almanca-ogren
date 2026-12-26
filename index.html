@@ -61,6 +61,22 @@
     <noscript><p class="wrap">Bu site JavaScript ile çalışır. Lütfen tarayıcında JavaScript'i aç.</p></noscript>
   </main>
 
+  <script>
+    /* Alt sayfaların başlığı ve açıklaması, ders dosyaları inmeden görünsün. app.js de bunları kullanır. */
+    (function () {
+      var heads = {
+        dersler: ["Dersler", "Her dersin bir resmi var. Testinde doğru cevap verdikçe resim boyanır; %70 ve üstünde tamamı renklenir ve ders tamamlanmış sayılır. İstediğin derse atlayabilirsin."],
+        gramer: ["Gramer", "Derslerdeki bütün gramer kuralları tek yerde. Bir konuyu hızlıca hatırlamak için kullan."],
+        testler: ["Testler", "Her dersin kendi testi var. Antrenmanlar ise hazır olan bütün derslerden soru seçer."],
+        ayarlar: ["Ayarlar", "İlerlemen bu cihazdaki tarayıcıda saklanır. Başka bir cihaza geçmek için dışa aktar / içe aktar kullan."],
+        kartlar: ["Kelime kartları", "Bildiğin kartlar daha seyrek, bilmediklerin daha sık karşına çıkar."]
+      };
+      window.pageHead = function (k) { return '<div class="page-head"><h1>' + heads[k][0] + "</h1><p>" + heads[k][1] + "</p></div>"; };
+      var k = location.hash.slice(2).split("#")[0];
+      if (heads.hasOwnProperty(k)) document.getElementById("main").innerHTML = '<div class="wrap' + (k === "kartlar" || k === "ayarlar" ? " slim" : "") + '">' + window.pageHead(k) + "</div>";
+    })();
+  </script>
+
   <footer id="foot" class="foot" hidden></footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
