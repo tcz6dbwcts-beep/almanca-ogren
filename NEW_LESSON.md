@@ -7,11 +7,6 @@ Read `README.md` and `REFERENCES.md` first and follow them.
 - Use the `almanca-ogren` environment (it has `GEMINI_API_KEY`).
 - Its allowed hosts need: `generativelanguage.googleapis.com`, `www.goethe.de`, `de.wiktionary.org`, `www.dwds.de`, `www.duden.de`.
 
-## Unfinished: sound for the first B1 lesson
-Delete this section once it is done.
-- `lessons-b1.js` (unit `b1-02`, Relativsätze) has no recordings yet.
-- Record it, then add `"b1"` to the list in `loadPack` (`app.js`) and `audio-b1.js` to `HEAVY` (`sw.js`).
-
 ## For every lesson
 One lesson at a time. If no topic is given, take the next unfinished unit in `course.js`.
 
