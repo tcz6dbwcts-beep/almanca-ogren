@@ -247,7 +247,7 @@
   const isDone = (id) => (lessonState(id).best || 0) >= 70;
 
   /* ───────────── Ses ─────────────
-     1. Önce hazır kayıt: audio-<seviye>.js dosyalarındaki doğal ses (Piper "Thorsten", CC0).
+     1. Önce hazır kayıt: audio-<seviye>.js dosyalarındaki doğal ses (ElevenLabs, "Sarah" sesi).
      2. Kayıt yoksa: tarayıcının Almanca sesi (Web Speech API), en iyi ses otomatik seçilir. */
   const audioKey = (text) => String(text).replace(/\s*\(.*?\)/g, "").replace(/\s+/g, " ").trim();
   /* Robotik "Eloquence" sesleri (iOS/macOS) ve efekt sesleri asla otomatik seçilmez. */
@@ -493,7 +493,7 @@
     if (hide) return;
     f.innerHTML = `<div class="wrap"><p class="foot-line"><b>${us.length} resimden ${done} tanesi</b> boyandı.</p>
       <ol class="street">${us.map((u) => `<li><a data-unit="${u.id}" href="#/ders/${u.id}" title="${esc(unitPic(u)[0] + ": " + u.tr)}">${pic(unitPic(u)[0], paintOf(u.id))}<span class="unseen">${esc(u.tr)}</span></a></li>`).join("")}</ol>
-      <div class="foot-end"><p>İlerlemen yalnızca bu tarayıcıda saklanır. <a href="#/ayarlar">Yedek al ya da başka cihaza taşı</a></p><p>Almanca ses: Piper, Thorsten (CC0)</p></div></div>`;
+      <div class="foot-end"><p>İlerlemen yalnızca bu tarayıcıda saklanır. <a href="#/ayarlar">Yedek al ya da başka cihaza taşı</a></p><p>Almanca ses: elevenlabs.io</p></div></div>`;
   }
 
   /* ───────────── Uygulama gibi kullanma ─────────────
