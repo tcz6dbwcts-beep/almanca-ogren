@@ -247,7 +247,7 @@
   const isDone = (id) => (lessonState(id).best || 0) >= 70;
 
   /* ───────────── Ses ─────────────
-     1. Önce hazır kayıt: audio-<seviye>.js dosyalarındaki doğal ses (ElevenLabs, "Sarah" sesi).
+     1. Önce hazır kayıt: audio-<seviye>.js dosyalarındaki doğal ses (Google Gemini, "Charon" sesi).
      2. Kayıt yoksa: tarayıcının Almanca sesi (Web Speech API), en iyi ses otomatik seçilir. */
   const audioKey = (text) => String(text).replace(/\s*\(.*?\)/g, "").replace(/\s+/g, " ").trim();
   /* Robotik "Eloquence" sesleri (iOS/macOS) ve efekt sesleri asla otomatik seçilmez. */

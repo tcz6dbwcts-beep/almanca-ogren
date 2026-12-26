@@ -8,7 +8,7 @@ It is a plain static site (HTML, CSS, JavaScript): no build step, no server, no 
 - **Gramer:** every grammar rule from the lessons on one searchable page.
 - **Testler:** a quiz per lesson, an article drill (der/die/das), a mixed review test and a listening drill.
 - **Kartlar:** vocabulary flashcards with spaced repetition (Leitner boxes), in sets of 20 at most: started cards that are due come first, then new words in lesson order. An unfinished set is remembered in `sessionStorage` (`almanca-kart-seti`) until the tab is closed. Boxes and dates are saved only in the normal progress record.
-- **Pronunciation:** natural recordings of every word and sentence (`audio-a0.js`, `audio-a1.js`, `audio-a2.js`), made with ElevenLabs (voice "Sarah", model `eleven_v3`; on the free plan ElevenLabs requires crediting elevenlabs.io and allows non-commercial use only). Packs load in the background, one after the other, and never hold up a page. Anything without a recording falls back to the browser's German voice; Settings lets you pick that voice.
+- **Pronunciation:** natural recordings of every word and sentence (`audio-a0.js`, `audio-a1.js`, `audio-a2.js`), made with Google Gemini text-to-speech (voice "Charon", model `gemini-3.8-flash-tts`). Packs load in the background, one after the other, and never hold up a page. Anything without a recording falls back to the browser's German voice; Settings lets you pick that voice.
 - Progress is saved in the browser's `localStorage`. Settings has export/import to move progress to another device.
 - Light/dark theme; on phones the main links sit in a bar at the bottom of the screen.
 
@@ -57,9 +57,10 @@ Any other static host works too (Cloudflare Pages, Netlify: no build command, pu
 
 ## Audio
 - `audio-*.js` files hold the recordings (MP3, base64) keyed by the exact text the page speaks.
-- `make_audio.py` regenerates them with ElevenLabs: export the list of texts from the running site with `copy(JSON.stringify(window.__speechTexts()))` (browser console) into `texts.json`, then run
-  `ELEVENLABS_API_KEY=... python make_audio.py texts.json EXAVITQu4vr4xnSDxMaL .` (no extra packages; the ID is the voice "Sarah"). Never commit the key.
-- **Credits are only spent on new or changed texts.** Other clips are reused from the committed `audio-*.js` files; `.audio-cache/` keeps the clips of a run that stopped halfway. Another voice, model or setting records everything again (about 5,700 characters).
+- `make_audio.py` regenerates them with Gemini (needs `numpy` and `ffmpeg`): export the list of texts from the running site with `copy(JSON.stringify(window.__speechTexts()))` (browser console) into `texts.json`, set `GEMINI_API_KEY` in the environment, then run
+  `python make_audio.py texts.json Charon .`. Never commit the key.
+- **Only new or changed texts are recorded.** Other clips are reused from the committed `audio-*.js` files; `.audio-cache/` keeps the audio of a run that stopped halfway. Another voice or model records everything again. To redo one bad clip, delete it from its pack and from `.audio-cache/`.
+- Many texts go into each request (the free plan allows few a day). The script cuts the audio at the pauses, has another Gemini model transcribe the pieces and matches them to the texts; listen to the clips it lists as "please listen".
 - New lessons work without regenerating: their texts simply use the browser voice until the packs are rebuilt.
 
 ## Files
