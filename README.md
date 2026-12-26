@@ -57,8 +57,9 @@ Any other static host works too (Cloudflare Pages, Netlify: no build command, pu
 
 ## Audio
 - `audio-*.js` files hold the recordings (MP3, base64) keyed by the exact text the page speaks.
-- `make_audio.py` regenerates them: export the list of texts from the running site with `window.__speechTexts()` (browser console) into `texts.json`, then run
-  `python make_audio.py texts.json de_DE-thorsten-high.onnx .` (needs `pip install piper-tts`, ffmpeg, and the voice model from huggingface.co/rhasspy/piper-voices).
+- `make_audio.py` regenerates them with ElevenLabs: export the list of texts from the running site with `copy(JSON.stringify(window.__speechTexts()))` (browser console) into `texts.json`, then run
+  `ELEVENLABS_API_KEY=... python make_audio.py texts.json VOICE_ID .` (no extra packages). Finished clips are kept in `.audio-cache/`. Never commit the key.
+- The recordings currently in the repository were still made with Piper.
 - New lessons work without regenerating: their texts simply use the browser voice until the packs are rebuilt.
 
 ## Files
