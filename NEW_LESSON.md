@@ -9,7 +9,7 @@ Read `README.md` and `REFERENCES.md` first and follow them.
 
 ## Unfinished: sound for the first B1 lesson
 Delete this section once it is done.
-- `lessons-b1.js` (unit `b1-02`, Relativsätze) has no recordings yet. It is on the branch `claude/bold-ptolemy-qwt9dg` until merged into `main`.
+- `lessons-b1.js` (unit `b1-02`, Relativsätze) has no recordings yet.
 - Record it, then add `"b1"` to the list in `loadPack` (`app.js`) and `audio-b1.js` to `HEAVY` (`sw.js`).
 
 ## For every lesson
