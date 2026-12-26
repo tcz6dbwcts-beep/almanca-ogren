@@ -611,9 +611,8 @@
     const last14 = Array.from({ length: 14 }, (_, k) => addDays(today(), k - 13));
     main.innerHTML = `
       <section class="hero">
-        <div class="wrap hero-text ${started ? "" : "first"}">${started ? `<div>${lead}</div>` : welcome(next)}
-          <div class="hero-nav"><button type="button" class="icon-btn" data-roll="-1" aria-label="Yolu geri kaydır">${ICON.left}</button><button type="button" class="icon-btn" data-roll="1" aria-label="Yolu ileri kaydır">${ICON.right}</button></div></div>
-        ${frieze(next)}
+        <div class="wrap hero-text ${started ? "" : "first"}">${started ? `<div>${lead}</div>` : welcome(next)}</div>
+        <div class="road">${frieze(next)}<button type="button" class="icon-btn roll" data-roll="-1" aria-label="Yolu geri kaydır">${ICON.left}</button><button type="button" class="icon-btn roll" data-roll="1" aria-label="Yolu ileri kaydır">${ICON.right}</button></div>
       </section>
       ${APP.hint()}
       <div class="wrap today">
@@ -627,6 +626,19 @@
 
     const fz = $("#frieze"), cur = $(".stop.now", fz) || $$(".stop", fz).pop();
     if (cur && next !== readyUnits()[0]) fz.scrollLeft = cur.offsetLeft - Math.max(16, (fz.clientWidth - cur.offsetWidth) * (fz.clientWidth > 760 ? 0.42 : 0.5));
+    /* Kenarda yarım kalan durağın yazısı gizlenir; yolun ucunda o yöndeki ok kalkar. */
+    const trim = () => {
+      if (!fz.isConnected) return;
+      const a = fz.getBoundingClientRect();
+      $$(".stop:not(.post)", fz).forEach((s) => { const r = s.getBoundingClientRect(); s.classList.toggle("cut", [a.left, a.right].some((x) => r.left < x - 4 && r.right > x + 4)); });
+      const back = $('[data-roll="-1"]'), on = $('[data-roll="1"]'), had = document.activeElement;
+      back.hidden = fz.scrollLeft < 4;
+      on.hidden = fz.scrollLeft > fz.scrollWidth - fz.clientWidth - 4;
+      if ((had === back || had === on) && had.hidden) (had === back ? on : back).focus({ preventScroll: true });
+    };
+    fz.addEventListener("scroll", () => requestAnimationFrame(trim), { passive: true });
+    new ResizeObserver(trim).observe(fz);
+    trim();
     const off = $("#hintOff");
     if (off) off.onclick = () => { S.settings.hintOff = true; save(); $("#addHint").remove(); };
     $$("[data-roll]").forEach((b) => b.onclick = () => fz.scrollBy({ left: Number(b.dataset.roll) * fz.clientWidth * 0.7, behavior: calm.matches ? "auto" : "smooth" }));
@@ -640,8 +652,7 @@
   function viewRoadmap(main) {
     const next = nextLesson();
     main.innerHTML = `<div class="wrap">
-      <div class="page-head"><h1>Dersler</h1>
-        <p>Her dersin bir resmi var. Testinde doğru cevap verdikçe resim boyanır; %70 ve üstünde tamamı renklenir ve ders tamamlanmış sayılır. İstediğin derse atlayabilirsin.</p></div>
+      ${pageHead("dersler")}
       ${LEVELS.map((lv) => {
         const p = levelProgress(lv), ready = lv.units.some((u) => u.ready);
         return `<section class="level" id="lvl-${lv.id}" aria-label="${esc(lv.title)}">
@@ -851,7 +862,8 @@
         $(".quiz-actions").innerHTML = `<button type="button" class="btn btn-primary" id="next">${i + 1 < items.length ? "Devam et" : "Sonucu gör"}</button>`;
         $("#next").focus({ preventScroll: true });
         $("#next").onclick = () => { i++; show(); if (window.scrollY > 200) window.scrollTo(0, 0); };
-        if ($("#next").getBoundingClientRect().bottom > innerHeight - 8) $("#fb").scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
+        /* Telefonda düğme alta yapışık durur: açıklama arkasında kalıyorsa da kaydır. */
+        if ($("#next").getBoundingClientRect().bottom > innerHeight - 8 || $("#fb").getBoundingClientRect().bottom > $(".quiz-actions").getBoundingClientRect().top + 1) $("#fb").scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
         if (q.t === "order") SPEECH.speak(correctText);
       };
 
@@ -1098,7 +1110,7 @@
       return { lv, items };
     });
     main.innerHTML = `<div class="wrap">
-      <div class="page-head"><h1>Gramer</h1><p>Derslerdeki bütün gramer kuralları tek yerde. Bir konuyu hızlıca hatırlamak için kullan.</p></div>
+      ${pageHead("gramer")}
       <div class="gram"><nav class="gram-side" aria-label="Konular">${groups.filter((g) => g.items.length).map(({ lv, items }) => `<div><button type="button" class="to-level" data-to="g-${lv.id}" aria-label="${esc(lv.title)} konularına git">${sign(lv, "sm").replace("passed", "")}</button>${[...new Set(items.map((x) => x.u))].map((u) => `<button type="button" data-to="gu-${u.id}">${esc(u.tr)}</button>`).join("")}</div>`).join("")}</nav>
       <div>
         <div class="search-wrap">${ICON.search}<input class="input search" id="gsearch" type="search" placeholder="Ara: artikel, sein, soru" aria-label="Gramer konularında ara"></div>
@@ -1106,7 +1118,7 @@
         <div id="glist">${groups.map(({ lv, items }) => {
           const units = [...new Set(items.map((x) => x.u))];
           return `<section class="g-level" id="g-${lv.id}"><h2>${lv.id} ${esc(levelName(lv))}</h2>
-          ${items.length ? units.map((u) => { const [w] = unitPic(u); return `<div class="g-unit" id="gu-${u.id}"><a class="g-tile field ${w.slice(0, 3)}" href="#/ders/${u.id}" tabindex="-1" aria-hidden="true">${pic(w, paintOf(u.id))}</a><div><h3><a href="#/ders/${u.id}">${esc(u.tr)}</a></h3><p class="g-de" lang="de">${glue(u.de)}</p>
+          ${items.length ? units.map((u) => { const [w] = unitPic(u); return `<div class="g-unit" id="gu-${u.id}"><a class="g-tile ${isDone(u.id) ? "field " : ""}${w.slice(0, 3)}" href="#/ders/${u.id}" tabindex="-1" aria-hidden="true">${pic(w, paintOf(u.id))}</a><div><h3><a href="#/ders/${u.id}">${esc(u.tr)}</a></h3><p class="g-de" lang="de">${glue(u.de)}</p>
             ${items.filter((x) => x.u === u).map(({ s }) => `<details class="g-item" data-search="${esc((s.title + " " + u.tr + " " + u.de).toLocaleLowerCase("tr"))}"><summary><span>${glue(s.title)}<span class="g-peek" lang="de">${german(peek(s), { unit: u.id })}</span></span></summary><div class="g-body">${renderSection(Object.assign({}, s, { title: "" }), u.id)}</div></details>`).join("")}</div></div>`; }).join("")
             : `<p class="muted">Bu seviyenin gramer konuları dersler eklendikçe burada görünecek.</p>`}</section>`;
         }).join("")}</div>
@@ -1155,7 +1167,7 @@
 
   function viewTests(main) {
     main.innerHTML = `<div class="wrap">
-      <div class="page-head"><h1>Testler</h1><p>Her dersin kendi testi var. Antrenmanlar ise hazır olan bütün derslerden soru seçer.</p></div>
+      ${pageHead("testler")}
       <div class="drills">
         <a class="drill wide" href="#/test/artikel"><span class="txt"><h2>${SPECIAL.artikel.title}</h2><p>${SPECIAL.artikel.desc}</p><span class="btn btn-primary">Artikel antrenmanına başla</span></span>
           <span class="doors" aria-hidden="true">${["der Apfel", "die Tür", "das Buch"].map((w) => `<span class="door field ${w.slice(0, 3)}"><b lang="de">${w.slice(0, 3)}</b>${pic(w)}</span>`).join("")}</span></a>
@@ -1188,7 +1200,7 @@
   function viewCards(main) {
     const deck = cardDeck();
     if (!deck.length) {
-      main.innerHTML = `<div class="wrap slim"><div class="page-head"><h1>Kelime kartları</h1></div>
+      main.innerHTML = `<div class="wrap slim">${pageHead("kartlar")}
         <div class="empty">${pic("die Karte", 0)}<h2>Henüz kartın yok</h2><p>Bir dersi açtığında o dersin kelimeleri buraya kendiliğinden eklenir.</p><a class="btn btn-primary" href="#/ders/${readyUnits()[0].id}">İlk derse git</a></div></div>`;
       return;
     }
@@ -1202,7 +1214,7 @@
     function draw() {
       busy = false;
       const boxes = [1, 2, 3, 4, 5].map((b) => deck.filter((v) => (S.cards[v.de]?.box || 1) === b).length);
-      const head = `<div class="page-head"><h1>Kelime kartları</h1><p>Bildiğin kartlar daha seyrek, bilmediklerin daha sık karşına çıkar.</p></div>
+      const head = `${pageHead("kartlar")}
         <div class="row" style="margin-top:var(--s5)">
           <div class="seg" role="group" aria-label="Kart yönü">
             <button type="button" data-dir="de" aria-pressed="${dir === "de"}">Almancadan Türkçeye</button>
@@ -1318,7 +1330,7 @@
     if (!viewSettings.packed) { viewSettings.packed = true; SPEECH.loadPack(LEVELS[0].id).then(() => { if (location.hash === "#/ayarlar") viewSettings(main); }); }
     const th = S.settings.theme;
     main.innerHTML = `<div class="wrap slim">
-      <div class="page-head"><h1>Ayarlar</h1><p>İlerlemen bu cihazdaki tarayıcıda saklanır. Başka bir cihaza geçmek için dışa aktar / içe aktar kullan.</p></div>
+      ${pageHead("ayarlar")}
       <div class="settings">
         <div class="setting"><div class="label"><b>Tema</b><small>Açık, koyu ya da cihaz ayarı</small></div>
           <div class="seg" role="group" aria-label="Tema">${[["system", "Sistem"], ["light", "Açık"], ["dark", "Koyu"]].map(([k, l]) => `<button type="button" data-theme-set="${k}" aria-pressed="${th === k}">${l}</button>`).join("")}</div></div>

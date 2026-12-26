@@ -14,7 +14,8 @@ It is a plain static site (HTML, CSS, JavaScript): no build step, no server, no 
 
 ## Design rules
 - **Idea: you learn German by colouring it in.** The page is white with dark lines. Strong colour comes from the three articles only: der blue, die red, das green. Every drawn noun uses tones of its article's colour, so *der Apfel* is a blue apple.
-- **Pictures are progress.** Each lesson has a picture. It starts as an outline, paint rises in it with every correct answer, and it is complete at 70%.
+- **Pictures are progress.** Each lesson has a picture. It starts as an outline, paint rises in it with every correct answer, and it is complete at 70%. The first answer already paints at least a fifth, so it can be seen (`shift` in `pictures.js`). The Gramer tiles follow the same rule: outline until the lesson is passed, then full colour.
+- The headings and intros of Dersler, Gramer, Testler, Kartlar and Ayarlar are written in `index.html` (`pageHead`), so they show before the lesson files load. Change them there.
 - **Yellow** (the yellow of German town signs) marks the next lesson and correct answers. A level sign gets a red stripe when the level is finished, like the sign at the end of a German town.
 - **German is always set in the serif font** (Besley): `[lang="de"]`, `.de`, and `<i>` inside lesson text. Turkish uses Atkinson Hyperlegible Next, which keeps ı, i, l and I easy to tell apart.
 - Right and wrong are never shown in green and red, because those colours belong to *das* and *die*. Right is yellow with a tick, wrong is a dashed outline with a cross. In the article drill only a right answer floods the scene with colour.

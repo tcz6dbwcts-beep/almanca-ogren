@@ -181,7 +181,8 @@
   let ids = 0;
   const shift = (word, level) => {
     const top = TOP[word] ?? 12;
-    return level <= 0 ? 208 : level >= 100 ? top - 14 : 190 - (level / 100) * (190 - top);
+    /* İlk doğru cevap da görünsün: yarım boya en az beşte birden başlar (çizimlerin alt kenarı dardır). */
+    return level <= 0 ? 208 : level >= 100 ? top - 14 : 190 - (0.2 + 0.8 * level / 100) * (190 - top);
   };
   function layer(word, level) {
     const id = "boya" + ++ids;
