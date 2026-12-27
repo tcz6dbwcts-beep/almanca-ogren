@@ -10,11 +10,9 @@ Read `README.md` and `REFERENCES.md` first and follow them.
 ## Where to continue
 Update this section after each lesson.
 
-1. **Redo the B1 recordings** (`b1-01`, `b1-02`), once the owner asks. They must be made the same way as the other levels: unchanged `make_audio.py`, voice `Charon`, its usual checking models.
-   - The first recording (26 December 2026) was checked with Gemini transcription models, because the usual ones had no free quota left.
-   - Delete `audio-b1.js` and `.audio-cache/` first, or the old clips are reused.
-   - Ask the owner to listen to "Dort sah er ein kleines Haus und klopfte an die Tür." (heard as "sei").
-2. **Next lessons**, in this order: `b1-03` Passiv, `b1-04` Infinitiv mit zu, `b1-05` Plusquamperfekt & nachdem, `b1-06` Konjunktiv II, `b1-07` Genitiv, `b1-08` Futur I, `b1-09` Zweiteilige Konnektoren, `b1-10` n-Deklination. Then B2 (`course.js`).
+**Next lessons**, in this order: `b1-05` Plusquamperfekt & nachdem, `b1-06` Konjunktiv II, `b1-07` Genitiv, `b1-08` Futur I, `b1-09` Zweiteilige Konnektoren, `b1-10` n-Deklination. Then B2 (`course.js`).
+
+`b1-01` to `b1-04` are written and recorded. The owner has listened to `b1-01` and `b1-02` and found the sound fine.
 
 ## For every lesson
 One lesson at a time. If no topic is given, take the next unfinished unit in `course.js`.

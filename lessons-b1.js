@@ -2,7 +2,9 @@
    Kaynaklar (kelimeler ve çekimler buradan kontrol edildi, metin kopyalanmadı):
      kelimeler → Goethe-Zertifikat B1 Wortliste
      ilgi zamirinin çekimi → de.wiktionary.org, "der" maddesi (Relativpronomen)
-     b1-01 fiil çekimleri (Präteritum, Perfekt) → DWDS (dwds.de) */
+     b1-01 fiil çekimleri (Präteritum, Perfekt) → DWDS (dwds.de)
+     b1-03 ve b1-04 fiil çekimleri (Partizip II) → DWDS (dwds.de)
+     b1-04 virgül kuralı → Duden, Komma kuralları D 123–125 (duden.de) */
 window.LESSONS = window.LESSONS || {};
 
 /* ───────────────────────── 1. Bütün fiillerde Präteritum ───────────────────────── */
@@ -252,5 +254,248 @@ window.LESSONS["b1-02"] = {
     { t: "order", w: ["Ich", "suche", "eine", "Wohnung", "die", "nicht", "teuer", "ist"], a: ["Ich suche eine Wohnung, die nicht teuer ist"], tr: "Pahalı olmayan bir daire arıyorum." },
     { t: "fill", q: "Der Mann, ___ Auto hier steht, ist mein Vermieter.", a: ["dessen"], h: "Arabası burada duran adam ev sahibim.", ex: "\"adamın arabası\" → Genitiv eril: dessen." },
     { t: "listen", de: "Die Stadt, in der ich wohne, ist sehr schön.", tr: "Oturduğum şehir çok güzel.", p: "Duyduğun cümleyi yaz." }
+  ]
+};
+
+/* ───────────────────────── 3. Edilgen yapı ───────────────────────── */
+window.LESSONS["b1-03"] = {
+  minutes: 40,
+  goals: [
+    "İşi yapanı değil, yapılan işi öne çıkarmak (Passiv)",
+    "werden + Partizip II ile şimdiki ve geçmiş zamanda edilgen cümle kurmak",
+    "Gerektiğinde yapanı von ile söylemek"
+  ],
+  intro:
+    "Türkçede \"ev <b>yapılıyor</b>\" derken fiile bir ek eklersin. Almanca ek yerine ikinci bir fiil kullanır: <b>werden</b> + Partizip II. <i>Das Haus <b>wird gebaut</b>.</i> Kimin yaptığı bilinmiyorsa ya da önemli değilse bu yapı çok işe yarar.",
+  sections: [
+    {
+      type: "text",
+      grammar: true,
+      title: "Etkenden edilgene",
+      html:
+        "<p>Etken: <i>Der Mechaniker repariert <b>den</b> Wagen.</i> (Tamirci arabayı onarıyor.)</p>" +
+        "<p>Edilgen: <i><b>Der</b> Wagen <b>wird repariert</b>.</i> (Araba onarılıyor.)</p>" +
+        "<p>Etken cümledeki <b>Akkusativ</b> nesne, edilgen cümlede <b>özne</b> (Nominativ) olur. Fiil yeni özneye göre çekilir, Partizip II <b>sona</b> gider.</p>"
+    },
+    {
+      type: "table",
+      grammar: true,
+      title: "Şimdiki ve geçmiş zaman",
+      head: ["Kişi", "Präsens", "Präteritum"],
+      rows: [
+        ["ich", "werde abgeholt", "wurde abgeholt"],
+        ["du", "wirst abgeholt", "wurdest abgeholt"],
+        ["er / sie / es", "wird abgeholt", "wurde abgeholt"],
+        ["wir", "werden abgeholt", "wurden abgeholt"],
+        ["ihr", "werdet abgeholt", "wurdet abgeholt"],
+        ["sie / Sie", "werden abgeholt", "wurden abgeholt"]
+      ],
+      note: "<i>abholen</i>: birini ya da bir şeyi (gidip) almak. <i>Ich werde abgeholt.</i> (Beni almaya geliyorlar.)"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "Perfekt: worden",
+      html:
+        "<p>Edilgenin Perfekt'i <b>sein</b> ile kurulur ve sona <b>worden</b> gelir (geworden değil):</p>" +
+        "<p><i>Das Paket <b>ist</b> gestern <b>geliefert worden</b>.</i> (Paket dün teslim edildi.)</p>" +
+        "<p>Konuşurken de yazarken de çoğunlukla Präteritum yeterlidir: <i>Das Paket <b>wurde</b> gestern <b>geliefert</b>.</i></p>"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "Yapan kim? von + Dativ",
+      html:
+        "<p>Yapanı söylemek istersen <b>von</b> + Dativ kullan: <i>Das Kind wird <b>von dem</b> Arzt untersucht.</i> (Çocuk doktor tarafından muayene ediliyor.) <i>von dem</i> çoğunlukla <b>vom</b> olur.</p>" +
+        "<p>Bir olay ya da araç sebep olduğunda çoğunlukla <b>durch</b> + Akkusativ kullanılır: <i>Die Stadt wurde <b>durch</b> ein Feuer zerstört.</i> (Şehir bir yangınla yıkıldı.)</p>"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "Dativ olduğu gibi kalır",
+      html:
+        "<p>Yalnızca Akkusativ nesne özne olur. <i>helfen</i> gibi Dativ isteyen fiillerde Dativ değişmez, fiil de <b>wird</b> kalır:</p>" +
+        "<p><i><b>Mir</b> wird geholfen.</i> (Bana yardım ediliyor.)</p>" +
+        "<p><i><b>Den</b> Kindern wird geholfen.</i> (Çocuklara yardım ediliyor.)</p>"
+    },
+    {
+      type: "examples",
+      title: "Günlük hayattan",
+      items: [
+        { de: "Hier wird ein neues Haus gebaut.", tr: "Burada yeni bir ev yapılıyor." },
+        { de: "Die Fenster werden heute geputzt.", tr: "Camlar bugün siliniyor." },
+        { de: "Mein Fahrrad wurde gestern gestohlen.", tr: "Bisikletim dün çalındı." },
+        { de: "Wir sind zur Hochzeit eingeladen worden.", tr: "Düğüne davet edildik." },
+        { de: "Das Geschäft wird um neun Uhr geöffnet.", tr: "Dükkân saat dokuzda açılıyor." }
+      ]
+    },
+    {
+      type: "vocab",
+      title: "İş ve hizmet",
+      items: [
+        { de: "die Baustelle", tr: "inşaat alanı", pl: "die Baustellen" },
+        { de: "der Handwerker", tr: "usta, zanaatkâr", pl: "die Handwerker" },
+        { de: "die Werkstatt", tr: "tamirhane, atölye", pl: "die Werkstätten" },
+        { de: "die Rechnung", tr: "fatura, hesap", pl: "die Rechnungen" },
+        { de: "das Paket", tr: "paket, koli", pl: "die Pakete" },
+        { de: "bauen", tr: "inşa etmek" },
+        { de: "reparieren", tr: "onarmak" },
+        { de: "liefern", tr: "teslim etmek" },
+        { de: "eröffnen", tr: "(yeni bir yeri) açmak" }
+      ]
+    },
+    {
+      type: "tip",
+      title: "man ile de söylenir",
+      html:
+        "<p>Aynı anlamı <b>man</b> (insan, birileri) ile de verebilirsin. O zaman cümle etkendir ve nesne Akkusativ kalır:</p>" +
+        "<p><i>Man repariert den Wagen.</i> = <i>Der Wagen wird repariert.</i></p>"
+    },
+    {
+      type: "mistake",
+      title: "Sık yapılan hatalar",
+      html:
+        "<p>✗ Das Haus ist gebaut geworden. &nbsp; ✓ Das Haus ist gebaut <b>worden</b>.</p>" +
+        "<p>✗ Den Wagen wird repariert. &nbsp; ✓ <b>Der</b> Wagen wird repariert.</p>" +
+        "<p>✗ Ich werde geholfen. &nbsp; ✓ <b>Mir</b> wird geholfen.</p>" +
+        "<p>✗ Die Fenster wird geputzt. &nbsp; ✓ Die Fenster <b>werden</b> geputzt.</p>"
+    }
+  ],
+  summary: [
+    "Passiv: <b>werden</b> + Partizip II (sonda).",
+    "Akkusativ nesne özne olur; Dativ değişmez: <i>Mir wird geholfen.</i>",
+    "Geçmiş: <i>wurde … gebaut</i> ya da <i>ist … gebaut <b>worden</b></i>.",
+    "Yapan: <b>von</b> + Dativ."
+  ],
+  exercises: [
+    { t: "mc", q: "Der Wagen ___ heute repariert.", o: ["wird", "ist", "hat"], a: 0, ex: "Edilgen: werden + Partizip II." },
+    { t: "mc", q: "Die Fenster ___ jede Woche geputzt.", o: ["wird", "werden", "werdet"], a: 1, ex: "Özne çoğul: werden." },
+    { t: "fill", q: "Das Haus ___ 1990 gebaut. (werden, Präteritum)", a: ["wurde"], h: "Ev 1990'da yapıldı.", ex: "er/sie/es → wurde." },
+    { t: "fill", q: "Das Paket wird morgen ___ . (liefern)", a: ["geliefert"], h: "Paket yarın teslim ediliyor.", ex: "liefern → geliefert." },
+    { t: "fill", q: "Mein Fahrrad wurde ___ . (stehlen)", a: ["gestohlen"], h: "Bisikletim çalındı.", ex: "stehlen → gestohlen." },
+    { t: "mc", q: "Die neue Schule ist gestern eröffnet ___ .", o: ["geworden", "worden", "wurde"], a: 1, ex: "Edilgen Perfekt'te worden." },
+    { t: "mc", q: "Das Kind wird ___ Arzt untersucht.", o: ["von dem", "von den", "durch dem"], a: 0, ex: "von her zaman Dativ: von dem (vom)." },
+    { t: "mc", q: "\"Der Mechaniker repariert den Wagen.\" cümlesinin edilgeni:", o: ["Den Wagen wird repariert.", "Der Wagen wird repariert.", "Der Wagen ist reparieren."], a: 1, ex: "Akkusativ nesne Nominativ özne olur." },
+    { t: "mc", q: "___ wird geholfen.", o: ["Ich", "Mich", "Mir"], a: 2, ex: "helfen Dativ ister; edilgende de Dativ kalır." },
+    { t: "order", w: ["Die", "Rechnung", "wird", "heute", "bezahlt"], a: ["Die Rechnung wird heute bezahlt", "Heute wird die Rechnung bezahlt"], tr: "Fatura bugün ödeniyor." },
+    { t: "order", w: ["Wir", "wurden", "am", "Bahnhof", "abgeholt"], a: ["Wir wurden am Bahnhof abgeholt", "Am Bahnhof wurden wir abgeholt"], tr: "Bizi gardan aldılar." },
+    { t: "listen", de: "Das Auto wird in der Werkstatt repariert.", tr: "Araba tamirhanede onarılıyor.", p: "Duyduğun cümleyi yaz." }
+  ]
+};
+
+/* ───────────────────────── 4. zu + mastar ───────────────────────── */
+window.LESSONS["b1-04"] = {
+  minutes: 35,
+  goals: [
+    "İkinci bir fiili zu + mastar ile bağlamak",
+    "zu'nun ayrılabilen fiilde nereye geldiğini bilmek: aufzustehen",
+    "um … zu, ohne … zu, statt … zu kullanmak"
+  ],
+  intro:
+    "\"Almanca öğren<b>meye</b> çalışıyorum.\" Türkçede fiile bir ek gelir. Almanca <b>zu</b> + mastar kullanır ve onu cümlenin <b>sonuna</b> koyar: <i>Ich versuche, Deutsch <b>zu lernen</b>.</i>",
+  sections: [
+    {
+      type: "table",
+      grammar: true,
+      title: "Ne zaman zu?",
+      head: ["Önce gelen", "Örnek", "Anlamı"],
+      rows: [
+        ["bazı fiiller: versuchen, anfangen, aufhören, vergessen, vorhaben", "Ich versuche, früh <b>zu schlafen</b>.", "Erken uyumaya çalışıyorum."],
+        ["isim + haben: Zeit, Lust", "Ich habe Lust, <b>zu tanzen</b>.", "Canım dans etmek istiyor."],
+        ["es ist + sıfat: schwer, wichtig, schön", "Es ist wichtig, viel <b>zu üben</b>.", "Çok alıştırma yapmak önemli."]
+      ],
+      note: "<b>zu</b> mastarın hemen önünde, ikisi de en sonda durur."
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "zu gelmeyen yerler",
+      html:
+        "<p>Modal fiillerden sonra <b>zu yoktur</b>: <i>Ich will schlafen. Du kannst kommen.</i></p>" +
+        "<p><b>gehen, sehen, hören, lassen</b> ile de zu kullanılmaz: <i>Wir gehen schwimmen. Ich höre ihn singen.</i></p>"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "Ayrılabilen fiilde zu ortaya girer",
+      html:
+        "<p>zu, ön ek ile fiilin <b>arasına</b> girer ve tek kelime yazılır:</p>" +
+        "<p><i>aufstehen → auf<b>zu</b>stehen, anrufen → an<b>zu</b>rufen, einkaufen → ein<b>zu</b>kaufen</i></p>" +
+        "<p><i>Es ist schwer, früh <b>aufzustehen</b>.</i> (Erken kalkmak zor.)</p>" +
+        "<p>Ayrılmayan ön ekte zu ayrı durur: <i>Vergiss nicht, das Zimmer <b>zu bezahlen</b>.</i></p>"
+    },
+    {
+      type: "table",
+      grammar: true,
+      title: "um, ohne, statt",
+      head: ["Kalıp", "Anlamı", "Örnek"],
+      rows: [
+        ["um … zu", "-mek için", "Ich lerne, <b>um</b> die Prüfung <b>zu</b> bestehen."],
+        ["ohne … zu", "-meden", "Er geht, <b>ohne</b> etwas <b>zu</b> sagen."],
+        ["statt … zu", "-ecek yerde", "Sie liest, <b>statt</b> fern<b>zu</b>sehen."]
+      ],
+      note: "Bu kalıplarda iki fiilin öznesi aynıdır. Özne farklıysa amaç için <b>damit</b> kullanılır: <i>Ich rufe an, damit du Bescheid weißt.</i>"
+    },
+    {
+      type: "tip",
+      title: "Virgül",
+      html:
+        "<p><b>um, ohne, statt</b> ile ve bir isme bağlıyken (<i>Ich habe keine Zeit, …</i>) virgül zorunludur. Bazı başka durumlarda isteğe bağlıdır. zu'lu grubun başında başka kelimeler varsa virgül koyman her zaman güvenlidir.</p>"
+    },
+    {
+      type: "examples",
+      title: "Cümle içinde",
+      items: [
+        { de: "Ich habe keine Zeit, Deutsch zu lernen.", tr: "Almanca öğrenmeye vaktim yok." },
+        { de: "Er hat aufgehört zu rauchen.", tr: "Sigarayı bıraktı." },
+        { de: "Vergiss nicht, deine Mutter anzurufen.", tr: "Anneni aramayı unutma." },
+        { de: "Hast du Lust, heute Abend mitzukommen?", tr: "Bu akşam gelmek ister misin?" },
+        { de: "Wir fahren in die Stadt, um einzukaufen.", tr: "Alışveriş yapmak için şehre gidiyoruz." }
+      ]
+    },
+    {
+      type: "vocab",
+      title: "zu ile sık kullanılanlar",
+      items: [
+        { de: "versuchen", tr: "denemek, çalışmak" },
+        { de: "anfangen", tr: "başlamak" },
+        { de: "aufhören", tr: "bırakmak, son vermek" },
+        { de: "vergessen", tr: "unutmak" },
+        { de: "vorhaben", tr: "niyetinde olmak, planlamak" },
+        { de: "die Lust", tr: "istek, heves" },
+        { de: "die Absicht", tr: "niyet", pl: "die Absichten" },
+        { de: "die Gelegenheit", tr: "fırsat", pl: "die Gelegenheiten" },
+        { de: "die Gitarre", tr: "gitar", pl: "die Gitarren" }
+      ]
+    },
+    {
+      type: "mistake",
+      title: "Sık yapılan hatalar",
+      html:
+        "<p>✗ Ich muss zu arbeiten. &nbsp; ✓ Ich muss <b>arbeiten</b>.</p>" +
+        "<p>✗ Es ist schwer, früh zu aufstehen. &nbsp; ✓ Es ist schwer, früh <b>aufzustehen</b>.</p>" +
+        "<p>✗ Ich versuche zu lernen Deutsch. &nbsp; ✓ Ich versuche, Deutsch <b>zu lernen</b>.</p>" +
+        "<p>✗ Ich lerne, für die Prüfung zu bestehen. &nbsp; ✓ Ich lerne, <b>um</b> die Prüfung <b>zu</b> bestehen.</p>"
+    }
+  ],
+  summary: [
+    "<b>zu</b> + mastar cümlenin sonuna gider.",
+    "Ayrılabilen fiilde ortada: <i>aufzustehen, anzurufen</i>.",
+    "Modal fiillerden ve <i>gehen, sehen, hören, lassen</i> fiillerinden sonra zu yok.",
+    "<b>um … zu</b> amaç, <b>ohne … zu</b> \"-meden\", <b>statt … zu</b> \"yerine\"."
+  ],
+  exercises: [
+    { t: "mc", q: "Ich versuche, mehr Sport ___ .", o: ["machen", "zu machen", "gemacht"], a: 1, ex: "versuchen + zu + mastar." },
+    { t: "mc", q: "Du musst heute ___ .", o: ["arbeiten", "zu arbeiten", "gearbeitet"], a: 0, ex: "Modal fiilden sonra zu yok." },
+    { t: "fill", q: "Es ist schwer, früh ___ . (aufstehen)", a: ["aufzustehen"], h: "Erken kalkmak zor.", ex: "Ayrılabilen fiil: auf + zu + stehen." },
+    { t: "fill", q: "Vergiss nicht, mich ___ . (anrufen)", a: ["anzurufen"], h: "Beni aramayı unutma.", ex: "an + zu + rufen." },
+    { t: "fill", q: "Er fängt an, ein Buch ___ schreiben.", a: ["zu"], h: "Bir kitap yazmaya başlıyor.", ex: "anfangen + zu + mastar." },
+    { t: "mc", q: "Ich spare, ___ ein Auto zu kaufen.", o: ["für", "um", "damit"], a: 1, ex: "Amaç: um … zu." },
+    { t: "mc", q: "Sie geht, ___ Tschüss zu sagen.", o: ["ohne", "um nicht", "nicht"], a: 0, ex: "-meden: ohne … zu." },
+    { t: "mc", q: "Er spielt Computer, ___ zu lernen.", o: ["ohne zu", "statt", "um"], a: 1, ex: "Ders çalışacak yerde: statt … zu." },
+    { t: "mc", q: "Hangisi doğru?", o: ["Wir gehen zu schwimmen.", "Wir gehen schwimmen.", "Wir gehen geschwommen."], a: 1, ex: "gehen ile zu kullanılmaz." },
+    { t: "order", w: ["Ich", "habe", "keine", "Lust", "heute", "zu", "kochen"], a: ["Ich habe keine Lust, heute zu kochen", "Ich habe heute keine Lust zu kochen", "Heute habe ich keine Lust zu kochen"], tr: "Canım bugün yemek yapmak istemiyor." },
+    { t: "order", w: ["Er", "lernt", "Deutsch", "um", "in", "Berlin", "zu", "arbeiten"], a: ["Er lernt Deutsch, um in Berlin zu arbeiten", "Um in Berlin zu arbeiten, lernt er Deutsch"], tr: "Berlin'de çalışmak için Almanca öğreniyor." },
+    { t: "listen", de: "Ich fange an, Gitarre zu spielen.", tr: "Gitar çalmaya başlıyorum.", p: "Duyduğun cümleyi yaz." }
   ]
 };

@@ -33,6 +33,8 @@
     "der Dinosaurier": "g neck 90 130;b p M22 42q2-20 28-20 26 2 28 28l2 46q4 18 22 24l-34 26q-22-20-20-60l1-20q-28 2-27-24z;d c 48 38 6;a c 47 38 3;n p M24 50q10 6 20 2;c p M76 40l12 4-10 8zM80 62l12 4-11 8zM82 84l13 2-10 9z;/;b p M52 124q14-26 50-24 34 2 46 30 20 6 46 48 2 6-6 5-22-3-44-19v26h-24l-4-22q-14 4-28 0l-2 22H62l-4-28q-12-16-6-38z;c c 88 122 7;c c 110 114 6;c c 128 128 8;c p M60 150q20 16 56 12-10 10-30 8-18 0-26-12z",
     "die Katze": "g tail 130 186;b p M126 190q56 2 52-54 0-14-9-13t-8 14q0 34-37 33z;/;b p M62 190q-10-72 38-84 48 12 38 84z;c p M82 190q-6-46 18-56 24 10 18 56z;b p M62 78l-2-56 30 18h20l30-18-2 56q0 34-38 36-38-2-38-36z;c p M68 34l14 9-12 8zM132 34l-14 9 12 8z;d e 84 72 8 9;d e 116 72 8 9;a e 85 72 3 7;a e 115 72 3 7;a p M95 86h10l-5 6z;n p M100 92q-6 8-13 3M100 92q6 8 13 3M62 86l-22-4M62 93l-22 4M138 86l22-4M138 93l22 4;a r 66 182 26 8 4;a r 108 182 26 8 4",
     "der Regenschirm": "g rain;c p M24 14q8 12 0 16-8-4 0-16zM172 12q8 12 0 16-8-4 0-16zM46 2q8 12 0 16-8-4 0-16zM150 0q8 12 0 16-8-4 0-16z;/;a r 97 12 6 20 3;b p M12 108q2-82 88-84 86 2 88 84-14-14-29-14t-30 14q-14-14-29-14t-29 14q-15-14-30-14t-29 14z;c p M71 108q-2-56 29-84 31 28 29 84-14-14-29-14t-29 14z;a r 97 92 6 72;k p M100 162q0 20 16 20t16-16",
+    "das Paket": "g wig 100 190;c p M20 74l36-34h124l-36 34z;a p M144 74l36-34v112l-36 38z;b r 20 74 124 116 3;d p M68 74l36-34h28L96 74z;d r 68 74 28 40;d r 32 132 66 40 4;n p M40 144h50M40 154h50M40 164h28;n p M122 176v-26M114 158l8-8 8 8M136 176v-26M128 158l8-8 8 8;/",
+    "die Gitarre": "g wig 100 190;a r 91 24 18 92 2;a r 84 6 32 30 6;c c 80 14 5;c c 80 28 5;c c 120 14 5;c c 120 28 5;b p M100 78c-28 0-44 14-44 32 0 12 8 16 8 24 0 8-20 14-20 30 0 18 24 26 56 26s56-8 56-26c0-16-20-22-20-30 0-8 8-12 8-24 0-18-16-32-44-32z;d c 100 132 20;a c 100 132 13;a r 78 164 44 9 3;n p M95 36v128M100 36v128M105 36v128;/;g sound;n p M168 92q12 14 0 30M180 82q20 24 0 50;/",
     "die Brücke": "g bob 100 180;c p M0 170q16-10 33 0t33 0 33 0 34 0 33 0 34 0v20H0z;/;b p M6 112Q100 34 194 112V190H174C174 120 110 120 108 190H92C90 120 26 120 26 190H6z;a p M2 106Q100 28 198 106v16Q100 44 2 122z;n p M10 78Q100 10 190 78M10 78v24M40 59v26M70 47v24M100 44v23M130 47v24M160 59v26M190 78v24",
     "die Badewanne": "g bob 90 90;c p M70 62q0-18 17-18t18 16l2 8q18-6 26 4-2 24-30 24-32 0-33-34z;a p M72 58l-13 5 12 6z;a c 84 58 3;/;d c 44 88 16;d c 126 90 13;d c 148 86 17;d c 68 92 13;d c 166 94 9;b p M18 104h164q2 60-50 70H68q-52-10-50-70z;a r 8 94 184 14 7;a p M54 172l-10 18h18l10-16zM146 172l10 18h-18l-10-16z;c p M34 118q2 32 24 42-4-22-6-42z;d c 30 66 6;d c 176 64 7",
     "das Hochhaus": "c r 12 128 46 62 2;a x 21 138 10 10 2 3 18 16;a r 64 82 50 108 2;d x 73 92 11 10 2 6 20 16;a r 150 2 4 20;b r 120 18 66 172 3;g lights;d x 129 30 11 11 3 9 19 17;/;c r 0 186 200 5 0",
@@ -138,6 +140,7 @@
     "a1-07": ["der Tee", "çay"], "a1-08": ["die Uhr", "saat"], "a1-09": ["das Fahrrad", "bisiklet"],
     "a1-10": ["der Stammbaum", "soy ağacı"], "a1-11": ["die Straßenbahn", "tramvay"], "a1-12": ["das Foto", "fotoğraf"],
     "b1-01": ["die Burg", "kale"], "b1-02": ["die Brücke", "köprü"],
+    "b1-03": ["das Paket", "paket"], "b1-04": ["die Gitarre", "gitar"],
     "a2-01": ["der Dinosaurier", "dinozor"], "a2-02": ["die Katze", "kedi"], "a2-03": ["der Regenschirm", "şemsiye"],
     "a2-04": ["die Badewanne", "küvet"], "a2-05": ["das Hochhaus", "gökdelen"], "a2-06": ["der Farbeimer", "boya kovası"],
     "a2-07": ["das Megafon", "megafon"], "a2-08": ["die Haltestelle", "durak"], "a2-09": ["der Blumenstrauß", "çiçek buketi"],
@@ -145,7 +148,7 @@
   };
 
   /* Alçak çizimlerin üst kenarı. Boya, çizimin zemininden bu çizgiye kadar yükselir (yoksa 12 kabul edilir). */
-  const TOP = {"die Brücke": 44, "der Koffer": 28, "das Taxi": 58, "die Tafel": 24, "die Hand": 24, "der Tee": 54, "das Fahrrad": 60, "die Straßenbahn": 32, "die Badewanne": 44, "der Farbeimer": 30, "das Megafon": 32, "der Kopfhörer": 30, "die Karte": 34, "das Buch": 32, "das Bett": 56, "das Sofa": 58, "der Teppich": 96, "die Wand": 30, "die Küche": 40, "das Auto": 60, "der Bus": 34, "die Polizei": 40, "das Mädchen": 34, "der Lehrer": 24, "die Familie": 44, "der Kaffee": 68, "das Brot": 56, "der Käse": 50, "das Fleisch": 30, "der Reis": 38, "die Suppe": 42, "das Radio": 58, "der Computer": 24, "das Bad": 44, "die Tochter": 34, "die Schwester": 34, "der Großvater": 24};
+  const TOP = {"die Brücke": 44, "das Paket": 40, "der Koffer": 28, "das Taxi": 58, "die Tafel": 24, "die Hand": 24, "der Tee": 54, "das Fahrrad": 60, "die Straßenbahn": 32, "die Badewanne": 44, "der Farbeimer": 30, "das Megafon": 32, "der Kopfhörer": 30, "die Karte": 34, "das Buch": 32, "das Bett": 56, "das Sofa": 58, "der Teppich": 96, "die Wand": 30, "die Küche": 40, "das Auto": 60, "der Bus": 34, "die Polizei": 40, "das Mädchen": 34, "der Lehrer": 24, "die Familie": 44, "der Kaffee": 68, "das Brot": 56, "der Käse": 50, "das Fleisch": 30, "der Reis": 38, "die Suppe": 42, "das Radio": 58, "der Computer": 24, "das Bad": 44, "die Tochter": 34, "die Schwester": 34, "der Großvater": 24};
 
   const cache = {};
   function build(word) {
