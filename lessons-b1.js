@@ -132,76 +132,107 @@ window.LESSONS["b1-01"] = {
 
 /* ───────────────────────── 2. İlgi cümleleri ───────────────────────── */
 window.LESSONS["b1-02"] = {
-  minutes: 40,
+  minutes: 35,
   goals: [
-    "Bir ismi ikinci bir cümleyle anlatmak (Relativsatz)",
-    "der, die, das, den, dem ve denen arasından doğru ilgi zamirini seçmek",
-    "Edatlı ilgi cümlesi kurmak: die Firma, bei der ich arbeite"
+    "Bir ismi ikinci bir cümleyle anlatmak",
+    "der, die, das, den, dem ve denen arasından doğru olanı seçmek",
+    "Edatlı cümle kurmak: die Firma, bei der ich arbeite"
   ],
   intro:
-    "Türkçede \"orada <b>duran</b> adam\" deriz. Almanca bunu ters sırada kurar: önce isim gelir, sonra onu anlatan cümle: <i>der Mann, der dort <b>steht</b></i>. Yan cümlelerde olduğu gibi fiil yine <b>sona</b> gider.",
+    "Türkçede \"orada <b>duran</b> adam\" dersin. Almancada önce adamı söylersin, sonra onu anlatırsın: <i>der Mann, der dort <b>steht</b></i>. Bu ek cümleye <b>Relativsatz</b> (ilgi cümlesi) denir.",
   sections: [
     {
-      type: "text",
-      grammar: true,
-      title: "Zamiri iki soruyla seç",
-      html:
-        "<p><b>1. Hangi isim anlatılıyor?</b> Cinsiyet (der, die, das) ve tekil ya da çoğul bu isimden gelir.</p>" +
-        "<p><b>2. İlgi cümlesinde görevi ne?</b> Hâl (Nominativ, Akkusativ, Dativ) ilgi cümlesinin içinden gelir.</p>" +
-        "<p><i>Das ist der Mann, <b>den</b> ich kenne.</i> (Tanıdığım adam bu.) Mann eril olduğu için der ailesi; \"ich kenne\" bir nesne istediği için Akkusativ: <b>den</b>.</p>"
-    },
-    {
-      type: "table",
-      grammar: true,
-      title: "İlgi zamirleri",
-      head: ["Hâl", "maskulin", "feminin", "neutral", "çoğul"],
-      rows: [
-        ["Nominativ", "der", "die", "das", "die"],
-        ["Akkusativ", "den", "die", "das", "die"],
-        ["Dativ", "dem", "der", "dem", "<b>denen</b>"],
-        ["Genitiv", "<b>dessen</b>", "<b>deren</b>", "<b>dessen</b>", "<b>deren</b>"]
-      ],
-      note: "Artikellerle aynıdır. Farklı olanlar koyu yazıldı: Dativ çoğul ve Genitiv."
-    },
-    {
       type: "examples",
-      title: "Üç hâl, üç örnek",
+      title: "Önce bak: iki cümle bir oluyor",
       items: [
-        { de: "Die Frau, die neben mir wohnt, ist Ärztin.", tr: "Yanımda oturan kadın doktor. (Nominativ)" },
-        { de: "Der Film, den wir gestern gesehen haben, war gut.", tr: "Dün izlediğimiz film güzeldi. (Akkusativ)" },
-        { de: "Das Kind, dem ich helfe, heißt Ali.", tr: "Yardım ettiğim çocuğun adı Ali. (Dativ: helfen)" },
-        { de: "Die Leute, denen das Haus gehört, sind im Urlaub.", tr: "Evin sahibi olan insanlar tatilde. (Dativ çoğul: gehören)" }
+        { de: "Das ist der Mann. Der Mann wohnt hier.", tr: "Bu o adam. Adam burada oturuyor." },
+        { de: "Das ist der Mann, der hier wohnt.", tr: "Bu, burada oturan adam." },
+        { de: "Das ist die Tasche. Ich habe die Tasche gekauft.", tr: "Bu o çanta. Çantayı satın aldım." },
+        { de: "Das ist die Tasche, die ich gekauft habe.", tr: "Bu, satın aldığım çanta." }
       ]
     },
     {
       type: "text",
       grammar: true,
-      title: "Virgül ve fiilin yeri",
+      title: "Üç küçük kural",
       html:
-        "<p>İlgi cümlesi virgülle ayrılır ve anlattığı ismin yanına gelir. Ana cümlenin ortasındaysa <b>iki virgül</b> gerekir:</p>" +
-        "<p><i>Der Nachbar, der über uns <b>wohnt</b>, <b>ist</b> sehr nett.</i> (Üstümüzde oturan komşu çok hoş.)</p>"
+        "<p><b>1.</b> İkinci kez söylenen isim gider, yerine <b>der, die</b> ya da <b>das</b> gelir.</p>" +
+        "<p><b>2.</b> Araya <b>virgül</b> konur.</p>" +
+        "<p><b>3.</b> Çekimli fiil <b>sona</b> gider: <i>der hier <b>wohnt</b></i>.</p>"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "Adım 1: işi yapan o ise → der",
+      html:
+        "<p>İsim ilgi cümlesinde <b>işi yapan</b> (özne, <b>Nominativ</b>) ise: <b>der, die, das</b>, çoğulda <b>die</b>.</p>" +
+        "<p><i>der Mann, <b>der</b> lacht</i> (gülen adam)</p>" +
+        "<p><i>die Frau, <b>die</b> singt</i> (şarkı söyleyen kadın)</p>" +
+        "<p><i>das Kind, <b>das</b> spielt</i> (oynayan çocuk)</p>"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "Adım 2: ona bir şey yapılıyorsa → den",
+      html:
+        "<p>İsim işten <b>etkilenen</b> (nesne, <b>Akkusativ</b>: kimi, neyi?) ise yalnızca <b>der → den</b> olur. <b>die</b> ve <b>das</b> değişmez.</p>" +
+        "<p><i>der Film, <b>den</b> ich sehe</i> (izlediğim film)</p>" +
+        "<p><i>die Suppe, <b>die</b> ich koche</i> (pişirdiğim çorba)</p>"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "Adım 3: helfen gibi fiiller → dem, der, denen",
+      html:
+        "<p>Bazı fiiller <b>Dativ</b> (kime?) ister: <i>helfen</i> (yardım etmek), <i>gehören</i> (ait olmak), <i>danken</i> (teşekkür etmek).</p>" +
+        "<p><i>der Mann, <b>dem</b> ich helfe</i> (yardım ettiğim adam)</p>" +
+        "<p><i>die Frau, <b>der</b> ich danke</i> (teşekkür ettiğim kadın)</p>" +
+        "<p><i>die Kinder, <b>denen</b> ich helfe</i> (yardım ettiğim çocuklar)</p>"
+    },
+    {
+      type: "table",
+      grammar: true,
+      title: "Hepsi bir arada",
+      head: ["Soru", "der", "die", "das", "çoğul"],
+      rows: [
+        ["Yapan kim? (Nominativ)", "der", "die", "das", "die"],
+        ["Kimi, neyi? (Akkusativ)", "<b>den</b>", "die", "das", "die"],
+        ["Kime? (Dativ)", "<b>dem</b>", "<b>der</b>", "<b>dem</b>", "<b>denen</b>"]
+      ],
+      note: "Koyu olanlar ilk satırdan farklıdır."
     },
     {
       type: "text",
       grammar: true,
       title: "Edat varsa başa gelir",
       html:
-        "<p>Fiil bir edat istiyorsa, edat zamirin <b>önüne</b> gelir ve hâli edat belirler:</p>" +
-        "<p><i>Das ist die Firma, <b>bei der</b> ich arbeite.</i> (Çalıştığım şirket bu.)</p>" +
-        "<p><i>Der Freund, <b>mit dem</b> ich Deutsch lerne, heißt Can.</i> (Birlikte Almanca çalıştığım arkadaşın adı Can.)</p>" +
-        "<p><i>Das ist der Verein, <b>für den</b> ich mich interessiere.</i> (İlgilendiğim dernek bu.)</p>"
+        "<p><i>mit, bei, für</i> gibi edatlar zamirin <b>önüne</b> geçer. Hâli edat belirler: <b>mit, bei</b> → Dativ; <b>für</b> → Akkusativ.</p>" +
+        "<p><i>der Freund, <b>mit dem</b> ich lerne</i> (birlikte çalıştığım arkadaş)</p>" +
+        "<p><i>die Firma, <b>bei der</b> ich arbeite</i> (çalıştığım şirket)</p>" +
+        "<p><i>der Verein, <b>für den</b> ich spiele</i> (oynadığım kulüp)</p>"
     },
     {
       type: "table",
       grammar: true,
       title: "wo ve was",
-      head: ["Ne zaman", "Zamir", "Örnek"],
+      head: ["Ne zaman", "Kullan", "Örnek"],
       rows: [
-        ["Yer anlatırken", "wo", "Die Stadt, <b>wo</b> ich wohne, ist klein."],
-        ["alles, etwas, nichts sözcüklerinden sonra", "was", "Alles, <b>was</b> er sagt, ist richtig."],
-        ["Bütün bir cümleyi anlatırken", "was", "Er kommt mit, <b>was</b> mich freut."]
+        ["yer anlatırken", "wo", "die Stadt, <b>wo</b> ich wohne"],
+        ["alles, etwas, nichts'tan sonra", "was", "alles, <b>was</b> ich weiß"]
       ],
-      note: "Yer için edatlı zamir de olur: die Stadt, <b>in der</b> ich wohne."
+      note: "Yer için <i>in der</i> de olur: die Stadt, <b>in der</b> ich wohne."
+    },
+    {
+      type: "examples",
+      title: "Günlük hayattan",
+      items: [
+        { de: "Ich suche eine Wohnung, die nicht so teuer ist.", tr: "Çok pahalı olmayan bir daire arıyorum." },
+        { de: "Der Nachbar, der über uns wohnt, ist sehr nett.", tr: "Üstümüzde oturan komşu çok hoş." },
+        { de: "Wie heißt der Film, den du gesehen hast?", tr: "Gördüğün filmin adı ne?" },
+        { de: "Die Ärztin, der ich vertraue, ist im Urlaub.", tr: "Güvendiğim doktor tatilde." },
+        { de: "Die Leute, mit denen ich arbeite, sind freundlich.", tr: "Birlikte çalıştığım insanlar cana yakın." },
+        { de: "Ist das alles, was du brauchst?", tr: "İhtiyacın olan her şey bu mu?" }
+      ]
     },
     {
       type: "vocab",
@@ -222,9 +253,9 @@ window.LESSONS["b1-02"] = {
     },
     {
       type: "tip",
-      title: "Genitiv: dessen ve deren",
+      title: "Fazladan: dessen ve deren",
       html:
-        "<p>\"-in\" anlamı verir ve ardından gelen isim artikel almaz: <i>Der Mann, <b>dessen</b> Auto hier steht, ist mein Vermieter.</i> (Arabası burada duran adam ev sahibim.)</p>"
+        "<p>\"Onun\" anlamı varsa <b>dessen</b> (der, das) ya da <b>deren</b> (die, çoğul) kullanılır: <i>der Mann, <b>dessen</b> Auto hier steht</i> (arabası burada duran adam).</p>"
     },
     {
       type: "mistake",
@@ -233,27 +264,28 @@ window.LESSONS["b1-02"] = {
         "<p>✗ Der Mann, der ich kenne. &nbsp; ✓ Der Mann, <b>den</b> ich kenne.</p>" +
         "<p>✗ Die Frau, die ich helfe. &nbsp; ✓ Die Frau, <b>der</b> ich helfe.</p>" +
         "<p>✗ Der Freund, der ich mit lerne. &nbsp; ✓ Der Freund, <b>mit dem</b> ich lerne.</p>" +
-        "<p>✗ Der Mann, der steht dort. &nbsp; ✓ Der Mann, der dort <b>steht</b>.</p>"
+        "<p>✗ Der Mann, der wohnt hier. &nbsp; ✓ Der Mann, der hier <b>wohnt</b>.</p>"
     }
   ],
   summary: [
-    "Cinsiyet ve sayı anlatılan isimden, hâl ilgi cümlesinden gelir.",
-    "İlgi cümlesi virgülle ayrılır, çekimli fiil <b>sona</b> gider.",
-    "Edat zamirin önüne gelir: <i>mit dem, bei der, für den</i>.",
-    "Artikelden farklı olanlar: <b>denen, dessen, deren</b>."
+    "der / die / das ismin cinsiyetinden gelir; <b>den, dem</b> gibi biçimler ilgi cümlesindeki görevinden.",
+    "Virgül koy, fiili <b>sona</b> gönder.",
+    "Edat öne geçer: <i>mit dem, bei der, für den</i>.",
+    "Dativ çoğul: <b>denen</b>."
   ],
   exercises: [
-    { t: "mc", q: "Der Mann, ___ dort steht, ist mein Nachbar.", o: ["der", "den", "dem"], a: 0, ex: "Zamir ilgi cümlesinin öznesi → Nominativ eril: der." },
-    { t: "mc", q: "Der Film, ___ wir gesehen haben, war gut.", o: ["der", "den", "dem"], a: 1, ex: "\"wir\" özne, zamir nesne → Akkusativ eril: den." },
-    { t: "mc", q: "Die Frau, ___ ich helfe, ist alt.", o: ["die", "der", "den"], a: 1, ex: "helfen Dativ ister → dişil Dativ: der." },
-    { t: "fill", q: "Das ist das Buch, ___ ich gerade lese.", a: ["das"], h: "Şu an okuduğum kitap bu.", ex: "Buch nötr, \"lese\" nesnesi → das." },
-    { t: "fill", q: "Die Leute, ___ das Haus gehört, sind nett.", a: ["denen"], h: "Evin sahibi olan insanlar hoş.", ex: "gehören Dativ ister, çoğul Dativ: denen." },
-    { t: "mc", q: "Der Freund, mit ___ ich lerne, heißt Can.", o: ["den", "dem", "der"], a: 1, ex: "mit her zaman Dativ → eril: dem." },
-    { t: "fill", q: "Die Firma, bei ___ ich arbeite, ist klein.", a: ["der"], h: "Çalıştığım şirket küçük.", ex: "bei her zaman Dativ → dişil: der." },
-    { t: "mc", q: "Alles, ___ er sagt, ist richtig.", o: ["das", "was", "wo"], a: 1, ex: "alles sözcüğünden sonra: was." },
-    { t: "order", w: ["Das", "ist", "der", "Verein", "für", "den", "ich", "mich", "interessiere"], a: ["Das ist der Verein, für den ich mich interessiere"], tr: "İlgilendiğim dernek bu." },
+    { t: "mc", q: "Der Mann, ___ dort steht, ist mein Nachbar.", o: ["der", "den", "dem"], a: 0, ex: "Duran adam: işi yapan o → der." },
+    { t: "fill", q: "Die Frau, ___ dort singt, ist Ärztin.", a: ["die"], h: "Orada şarkı söyleyen kadın doktor.", ex: "Kadın işi yapıyor, die Frau → die." },
+    { t: "fill", q: "Der Film, ___ ich sehe, ist gut.", a: ["den"], h: "İzlediğim film güzel.", ex: "Film izlenen şey: der → den." },
+    { t: "fill", q: "Das ist das Buch, ___ ich gerade lese.", a: ["das"], h: "Bu, şu an okuduğum kitap.", ex: "das nesne olunca değişmez." },
+    { t: "fill", q: "Der Mann, ___ ich helfe, ist alt.", a: ["dem"], h: "Yardım ettiğim adam yaşlı.", ex: "helfen Dativ ister: der → dem." },
+    { t: "mc", q: "Die Leute, ___ das Haus gehört, sind nett.", o: ["die", "den", "denen"], a: 2, ex: "gehören Dativ ister, çoğul: denen." },
+    { t: "fill", q: "Die Firma, bei ___ ich arbeite, ist klein.", a: ["der"], h: "Çalıştığım şirket küçük.", ex: "bei + Dativ, die Firma → der." },
+    { t: "fill", q: "Alles, ___ er sagt, ist richtig.", a: ["was"], h: "Söylediği her şey doğru.", ex: "alles'tan sonra was." },
+    { t: "order", w: ["Das", "ist", "der", "Mann", "der", "hier", "wohnt"], a: ["Das ist der Mann, der hier wohnt"], tr: "Bu, burada oturan adam." },
     { t: "order", w: ["Ich", "suche", "eine", "Wohnung", "die", "nicht", "teuer", "ist"], a: ["Ich suche eine Wohnung, die nicht teuer ist"], tr: "Pahalı olmayan bir daire arıyorum." },
-    { t: "fill", q: "Der Mann, ___ Auto hier steht, ist mein Vermieter.", a: ["dessen"], h: "Arabası burada duran adam ev sahibim.", ex: "\"adamın arabası\" → Genitiv eril: dessen." },
+    { t: "order", w: ["Der", "Freund", "mit", "dem", "ich", "lerne", "heißt", "Can"], a: ["Der Freund, mit dem ich lerne, heißt Can"], tr: "Birlikte çalıştığım arkadaşın adı Can." },
+    { t: "listen", de: "Wie heißt der Film, den du gesehen hast?", tr: "Gördüğün filmin adı ne?", p: "Duyduğun cümleyi yaz." },
     { t: "listen", de: "Die Stadt, in der ich wohne, ist sehr schön.", tr: "Oturduğum şehir çok güzel.", p: "Duyduğun cümleyi yaz." }
   ]
 };
