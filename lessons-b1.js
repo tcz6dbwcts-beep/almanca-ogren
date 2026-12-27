@@ -4,7 +4,8 @@
      ilgi zamirinin çekimi → de.wiktionary.org, "der" maddesi (Relativpronomen)
      b1-01 fiil çekimleri (Präteritum, Perfekt) → DWDS (dwds.de)
      b1-03 ve b1-04 fiil çekimleri (Partizip II) → DWDS (dwds.de)
-     b1-04 virgül kuralı → Duden, Komma kuralları D 123–125 (duden.de) */
+     b1-04 virgül kuralı → Duden, Komma kuralları D 123–125 (duden.de)
+     b1-05 fiil çekimleri → DWDS; nachdem, bevor, Plusquamperfekt → DWDS maddeleri */
 window.LESSONS = window.LESSONS || {};
 
 /* ───────────────────────── 1. Bütün fiillerde Präteritum ───────────────────────── */
@@ -497,5 +498,138 @@ window.LESSONS["b1-04"] = {
     { t: "order", w: ["Ich", "habe", "keine", "Lust", "heute", "zu", "kochen"], a: ["Ich habe keine Lust, heute zu kochen", "Ich habe heute keine Lust zu kochen", "Heute habe ich keine Lust zu kochen"], tr: "Canım bugün yemek yapmak istemiyor." },
     { t: "order", w: ["Er", "lernt", "Deutsch", "um", "in", "Berlin", "zu", "arbeiten"], a: ["Er lernt Deutsch, um in Berlin zu arbeiten", "Um in Berlin zu arbeiten, lernt er Deutsch"], tr: "Berlin'de çalışmak için Almanca öğreniyor." },
     { t: "listen", de: "Ich fange an, Gitarre zu spielen.", tr: "Gitar çalmaya başlıyorum.", p: "Duyduğun cümleyi yaz." }
+  ]
+};
+
+/* ───────────────────────── 5. Plusquamperfekt ve nachdem ───────────────────────── */
+window.LESSONS["b1-05"] = {
+  minutes: 35,
+  goals: [
+    "Geçmişte daha önce olmuş bir şeyi anlatmak (Plusquamperfekt)",
+    "hatte / war + Partizip II kurmak",
+    "nachdem ve bevor ile olayları sıraya koymak"
+  ],
+  intro:
+    "\"Gara vardığımda tren çoktan <b>kalkmıştı</b>.\" Geçmişteki bir andan <b>daha önce</b> olan şey için Almanca <b>Plusquamperfekt</b> kullanır: <i>Als ich ankam, <b>war</b> der Zug schon <b>abgefahren</b>.</i>",
+  sections: [
+    {
+      type: "text",
+      grammar: true,
+      title: "Geçmişin geçmişi",
+      html:
+        "<p>İki geçmiş olay varsa, <b>önce</b> olan Plusquamperfekt ile, <b>sonra</b> olan Präteritum ya da Perfekt ile anlatılır:</p>" +
+        "<p><i>Ich <b>hatte</b> schon <b>gegessen</b>.</i> (önce) → <i>Dann kam Ali.</i> (sonra)</p>" +
+        "<p>Kuruluşu Perfekt gibidir, yalnızca yardımcı fiil geçmiştedir: <b>hatte</b> ya da <b>war</b> + Partizip II.</p>"
+    },
+    {
+      type: "table",
+      grammar: true,
+      title: "hatte mi, war mı?",
+      head: ["Kişi", "essen (haben ile)", "gehen (sein ile)"],
+      rows: [
+        ["ich", "hatte gegessen", "war gegangen"],
+        ["du", "hattest gegessen", "warst gegangen"],
+        ["er / sie / es", "hatte gegessen", "war gegangen"],
+        ["wir", "hatten gegessen", "waren gegangen"],
+        ["ihr", "hattet gegessen", "wart gegangen"],
+        ["sie / Sie", "hatten gegessen", "waren gegangen"]
+      ],
+      note: "Perfekt'te <b>sein</b> alan fiil burada da sein alır: hareket ve durum değişikliği (<i>gehen, kommen, abfahren, aufstehen, einschlafen</i>) ile <i>sein, bleiben</i>."
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "nachdem: -dikten sonra",
+      html:
+        "<p><b>nachdem</b> yan cümle kurar, fiil <b>sona</b> gider. Zamanlar bir basamak farklıdır:</p>" +
+        "<p><i>Nachdem ich <b>gegessen hatte</b>, <b>ging</b> ich spazieren.</i> (Yemek yedikten sonra yürüyüşe çıktım.)</p>" +
+        "<p><i>Nachdem ich <b>gegessen habe</b>, <b>gehe</b> ich spazieren.</i> (Yemek yedikten sonra yürüyüşe çıkacağım.)</p>" +
+        "<p>Geçmişte: Plusquamperfekt + Präteritum / Perfekt. Şimdi ya da gelecekte: Perfekt + Präsens.</p>"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "Yan cümle başta: fiil, virgül, fiil",
+      html:
+        "<p>Yan cümle başa gelirse ana cümlenin fiili virgülden <b>hemen sonra</b> gelir:</p>" +
+        "<p><i>Nachdem er <b>aufgestanden war</b>, <b>frühstückte</b> er.</i></p>" +
+        "<p>Ana cümle başta ise sıra normaldir: <i>Er frühstückte, nachdem er aufgestanden war.</i></p>"
+    },
+    {
+      type: "text",
+      grammar: true,
+      title: "bevor: -meden önce",
+      html:
+        "<p><b>bevor</b> da fiili sona gönderir, ama zaman farkı <b>gerekmez</b>:</p>" +
+        "<p><i>Bevor ich <b>ging</b>, <b>schloss</b> ich das Fenster.</i> (Gitmeden önce pencereyi kapattım.)</p>" +
+        "<p>Türkçedeki \"-meden\" seni yanıltmasın: bevor cümlesine <b>nicht eklenmez</b>.</p>"
+    },
+    {
+      type: "table",
+      grammar: true,
+      title: "nachdem mi, danach mı?",
+      head: ["Sözcük", "Ne yapar", "Örnek"],
+      rows: [
+        ["nachdem", "yan cümle, fiil sonda", "Nachdem er gegessen hatte, schlief er ein."],
+        ["danach", "ana cümle, fiil ikinci sırada", "Er aß. Danach schlief er ein."],
+        ["vorher", "\"ondan önce\"", "Er schlief ein. Vorher hatte er gegessen."]
+      ]
+    },
+    {
+      type: "examples",
+      title: "Bir yolculuk",
+      items: [
+        { de: "Als wir am Bahnhof ankamen, war der Zug schon abgefahren.", tr: "Gara vardığımızda tren çoktan kalkmıştı." },
+        { de: "Wir hatten den Anschluss verpasst.", tr: "Aktarmayı kaçırmıştık." },
+        { de: "Nachdem wir eine Stunde gewartet hatten, kam der nächste Zug.", tr: "Bir saat bekledikten sonra sıradaki tren geldi." },
+        { de: "Bevor wir einstiegen, kauften wir Wasser.", tr: "Binmeden önce su aldık." },
+        { de: "Ich hatte noch nie so lange gewartet.", tr: "Hiç bu kadar uzun beklememiştim." }
+      ]
+    },
+    {
+      type: "vocab",
+      title: "Sıralama ve yolculuk",
+      items: [
+        { de: "nachdem", tr: "-dikten sonra" },
+        { de: "bevor", tr: "-meden önce" },
+        { de: "vorher", tr: "ondan önce" },
+        { de: "danach", tr: "ondan sonra" },
+        { de: "verpassen", tr: "kaçırmak" },
+        { de: "verlieren", tr: "kaybetmek" },
+        { de: "der Anschluss", tr: "aktarma, bağlantı", pl: "die Anschlüsse" },
+        { de: "der Bahnsteig", tr: "peron", pl: "die Bahnsteige" },
+        { de: "die Verspätung", tr: "gecikme, rötar", pl: "die Verspätungen" },
+        { de: "die Sanduhr", tr: "kum saati", pl: "die Sanduhren" }
+      ]
+    },
+    {
+      type: "mistake",
+      title: "Sık yapılan hatalar",
+      html:
+        "<p>✗ Nachdem ich aß, ging ich. &nbsp; ✓ Nachdem ich <b>gegessen hatte</b>, ging ich.</p>" +
+        "<p>✗ Ich hatte nach Hause gegangen. &nbsp; ✓ Ich <b>war</b> nach Hause gegangen.</p>" +
+        "<p>✗ Nachdem er gekommen war, wir aßen. &nbsp; ✓ Nachdem er gekommen war, <b>aßen wir</b>.</p>" +
+        "<p>✗ Bevor ich nicht gehe, rufe ich an. &nbsp; ✓ Bevor ich <b>gehe</b>, rufe ich an.</p>"
+    }
+  ],
+  summary: [
+    "Plusquamperfekt: <b>hatte / war</b> + Partizip II; geçmişten daha önce.",
+    "<b>nachdem</b>: Plusquamperfekt → Präteritum / Perfekt; ya da Perfekt → Präsens.",
+    "Yan cümle başta ise: <b>fiil, virgül, fiil</b>.",
+    "<b>bevor</b> cümlesine nicht eklenmez."
+  ],
+  exercises: [
+    { t: "mc", q: "Als ich ankam, ___ der Film schon begonnen.", o: ["hatte", "war", "wurde"], a: 0, ex: "beginnen haben ile: hatte begonnen." },
+    { t: "mc", q: "Er ___ schon nach Hause gegangen.", o: ["hatte", "war", "hat"], a: 1, ex: "gehen sein ile: war gegangen." },
+    { t: "fill", q: "Ich hatte meinen Schlüssel ___ . (verlieren)", a: ["verloren"], h: "Anahtarımı kaybetmiştim.", ex: "verlieren → verloren." },
+    { t: "fill", q: "Der Zug war schon ___ . (abfahren)", a: ["abgefahren"], h: "Tren çoktan kalkmıştı.", ex: "abfahren → abgefahren." },
+    { t: "fill", q: "Wir ___ lange gewartet. (haben, geçmişin geçmişi)", a: ["hatten"], h: "Uzun süre beklemiştik.", ex: "wir → hatten." },
+    { t: "mc", q: "Nachdem sie ___ , ging sie ins Bett.", o: ["liest", "gelesen hatte", "gelesen hat"], a: 1, ex: "Ana cümle geçmişte → Plusquamperfekt." },
+    { t: "mc", q: "Nachdem ich gefrühstückt habe, ___ ich zur Arbeit.", o: ["fahre", "war gefahren", "hatte gefahren"], a: 0, ex: "Perfekt + Präsens." },
+    { t: "mc", q: "Nachdem er angekommen war, ___ .", o: ["er rief mich an", "rief er mich an", "er mich anrief"], a: 1, ex: "Yan cümleden sonra ana cümlenin fiili hemen gelir." },
+    { t: "mc", q: "___ du gehst, mach bitte das Licht aus.", o: ["Nachdem", "Bevor", "Danach"], a: 1, ex: "Gitmeden önce: bevor." },
+    { t: "order", w: ["Nachdem", "er", "gegessen", "hatte", "schlief", "er", "ein"], a: ["Nachdem er gegessen hatte, schlief er ein"], tr: "Yemek yedikten sonra uyuyakaldı." },
+    { t: "order", w: ["Ich", "hatte", "den", "Bus", "verpasst"], a: ["Ich hatte den Bus verpasst", "Den Bus hatte ich verpasst"], tr: "Otobüsü kaçırmıştım." },
+    { t: "listen", de: "Der Zug war schon abgefahren.", tr: "Tren çoktan kalkmıştı.", p: "Duyduğun cümleyi yaz." }
   ]
 };

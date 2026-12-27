@@ -10,9 +10,9 @@ Read `README.md` and `REFERENCES.md` first and follow them.
 ## Where to continue
 Update this section after each lesson.
 
-**Next lessons**, in this order: `b1-05` Plusquamperfekt & nachdem, `b1-06` Konjunktiv II, `b1-07` Genitiv, `b1-08` Futur I, `b1-09` Zweiteilige Konnektoren, `b1-10` n-Deklination. Then B2 (`course.js`).
+**Next lessons**, in this order: `b1-06` Konjunktiv II, `b1-07` Genitiv, `b1-08` Futur I, `b1-09` Zweiteilige Konnektoren, `b1-10` n-Deklination. Then B2 (`course.js`).
 
-`b1-01` to `b1-04` are written and recorded. The owner has listened to `b1-01` and `b1-02` and found the sound fine.
+`b1-01` to `b1-05` are written and recorded. The owner has listened to `b1-01` and `b1-02` and found the sound fine.
 
 ## For every lesson
 One lesson at a time. If no topic is given, take the next unfinished unit in `course.js`.
