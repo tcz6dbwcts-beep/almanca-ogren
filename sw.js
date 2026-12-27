@@ -1,6 +1,7 @@
 /* Çevrimdışı kullanım.
    Sayfa, stil ve dersler: önce internet (en yeni sürüm), internet yoksa ya da çok yavaşsa kayıtlı kopya.
-   Ses, yazı tipi ve simgeler: önce kayıtlı kopya; yenisi varsa arkadan indirilir ve bir sonraki açılışta kullanılır.
+   Ses de böyle: eski ses paketinde yeni derslerin kaydı yoktur, o zaman tarayıcının sesi duyulur.
+   Yazı tipi ve simgeler: önce kayıtlı kopya; yenisi varsa arkadan indirilir ve bir sonraki açılışta kullanılır.
    Yeni sürüm yayınlarken burada bir şey değiştirmek gerekmez. Yeni bir dosya eklenirse aşağıdaki listelere yaz. */
 const CACHE = "almanca";
 const CORE = ["./", "index.html", "style.css", "app.js", "pictures.js", "course.js", "lessons-a0.js", "lessons-a1.js", "lessons-a2.js", "lessons-b1.js", "manifest.webmanifest"];
@@ -19,7 +20,7 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  const key = url.origin + url.pathname, heavy = HEAVY.some((f) => key.endsWith("/" + f));
+  const key = url.origin + url.pathname, heavy = HEAVY.some((f) => key.endsWith("/" + f) && !f.startsWith("audio-"));
   const fresh = fetch(key, { cache: "no-cache" }).then((r) => {
     if (!r.ok) return r;
     const copy = r.clone();
