@@ -14,8 +14,6 @@ Update this section after each lesson.
 
 `b1-01` to `b1-05` are written and recorded. The owner has listened to `b1-01` and `b1-02` and found the sound fine.
 
-**Still to record:** five words of the table in `a1-01` (die Sonne, der Sport, die Häuser, der Typ, die Quelle). Run `make_audio.py` for level A1 as well next time, then delete this line.
-
 ## For every lesson
 One lesson at a time. If no topic is given, take the next unfinished unit in `course.js`.
 
