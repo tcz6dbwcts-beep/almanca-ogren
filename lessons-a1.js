@@ -1,6 +1,8 @@
 /* A1 dersleri.
    Bölüm (section) türleri: text, vocab, table, tip, mistake, examples
    grammar: true olan bölümler "Gramer" sayfasında da listelenir.
+   peek: Gramer listesinde başlığın altında duran kısa, tam bir Almanca örnek
+   say:  tabloda "Örnek" sütunundaki kelimelerin okunuşu, satır satır
    Alıştırma türleri:
      mc     → çoktan seçmeli   { t, q, o:[seçenekler], a: doğru index, ex: açıklama }
      fill   → boşluk doldurma  { t, q: "… ___ …", a:[kabul edilen cevaplar], h: ipucu, ex }
@@ -27,7 +29,7 @@ window.LESSONS["a1-01"] = {
       head: ["Yazılış", "Okunuş", "Örnek", "Anlamı"],
       rows: [
         ["z", "ts", "Zeit (tsayt)", "zaman"],
-        ["v", "f", "Vater (fater)", "baba"],
+        ["v", "f", "Vater (fatır)", "baba"],
         ["w", "v", "Wasser (vasır)", "su"],
         ["j", "y", "ja (ya)", "evet"],
         ["s + sesli harf", "z", "Sonne (zone)", "güneş"],
@@ -41,12 +43,14 @@ window.LESSONS["a1-01"] = {
         ["y", "ü", "Typ (tüp)", "tip"],
         ["qu", "kv", "Quelle (kvele)", "kaynak"]
       ],
+      say: [["die Zeit"], ["der Vater"], ["das Wasser"], ["ja"], ["die Sonne"], ["die Straße"], ["die Schule"], ["der Sport", "die Stadt"], ["drei"], ["die Liebe"], ["neu", "die Häuser"], ["der Käse"], ["der Typ"], ["die Quelle"]],
       note: "Kelime sonundaki <b>-er</b> genellikle hafif bir \"a / ır\" gibi okunur: <i>Vater</i> → \"fatır\"."
     },
     {
       type: "text",
       grammar: true,
       title: "\"ch\" sesi: iki farklı okunuş",
+      peek: "Buch, ich",
       html:
         "<p><b>a, o, u, au</b> harflerinden sonra: gırtlaktan, kalın bir <b>\"h\"</b> (Türkçedeki \"ıhlamur\"daki h'den daha sert): <i>Buch</i> (kitap), <i>acht</i> (sekiz), <i>auch</i> (de/da).</p>" +
         "<p><b>e, i, ä, ö, ü</b> harflerinden ve ünsüzlerden sonra: ince, yumuşak bir <b>\"h/ş\" arası</b> ses: <i>ich</i> (ben), <i>nicht</i> (değil), <i>Milch</i> (süt).</p>" +
@@ -155,6 +159,7 @@ window.LESSONS["a1-02"] = {
       type: "text",
       grammar: true,
       title: "du mu, Sie mi?",
+      peek: "Woher kommst du? / Woher kommen Sie?",
       html:
         "<p><b>du</b> = sen. Arkadaşlar, aile, çocuklar ve genelde gençler arasında kullanılır.</p>" +
         "<p><b>Sie</b> = siz (saygı). Tanımadığın yetişkinler, doktor, memur, öğretmen ve iş ortamında kullanılır. <b>Her zaman büyük S</b> ile yazılır.</p>" +
@@ -225,6 +230,7 @@ window.LESSONS["a1-03"] = {
       type: "table",
       grammar: true,
       title: "13 – 100",
+      peek: "dreizehn, dreißig",
       head: ["Sayı", "Almanca", "Not"],
       rows: [
         ["13", "dreizehn", "3 + 10"],
@@ -412,6 +418,7 @@ window.LESSONS["a1-05"] = {
       type: "table",
       grammar: true,
       title: "Şahıs zamirleri ve düzenli fiil: wohnen (oturmak)",
+      peek: "Ich wohne in Berlin.",
       head: ["Zamir", "Türkçe", "Ek", "wohnen"],
       rows: [
         ["ich", "ben", "-e", "ich wohn<b>e</b>"],
@@ -427,6 +434,7 @@ window.LESSONS["a1-05"] = {
       type: "table",
       grammar: true,
       title: "sein (olmak) ve haben (sahip olmak) — düzensiz",
+      peek: "Ich bin Ali. Ich habe Zeit.",
       head: ["", "sein", "haben"],
       rows: [
         ["ich", "bin", "habe"],
@@ -548,6 +556,7 @@ window.LESSONS["a1-06"] = {
       type: "text",
       grammar: true,
       title: "Evet / hayır soruları",
+      peek: "Sprichst du Deutsch?",
       html:
         "<p>Türkçede soru için <b>mı/mi</b> ekini kullanırız. Almancada ise <b>fiil cümlenin başına geçer</b>:</p>" +
         "<p><i>Du sprichst Deutsch.</i> → <i><b>Sprichst</b> du Deutsch?</i> (Almanca konuşuyor musun?)</p>" +
@@ -609,6 +618,7 @@ window.LESSONS["a1-07"] = {
       type: "table",
       grammar: true,
       title: "Akkusativ: sadece der değişir",
+      peek: "Ich sehe den Mann.",
       head: ["", "Nominativ (özne)", "Akkusativ (nesne)"],
       rows: [
         ["<span class='g-der'>der</span> Mann", "der / ein / kein", "<b>den / einen / keinen</b>"],
@@ -642,6 +652,7 @@ window.LESSONS["a1-07"] = {
       type: "table",
       grammar: true,
       title: "Kökü değişen fiiller (sadece du ve er/sie/es)",
+      peek: "ich esse, du isst",
       head: ["Mastar", "ich", "du", "er / sie / es"],
       rows: [
         ["essen (yemek)", "esse", "<b>isst</b>", "<b>isst</b>"],
@@ -718,6 +729,7 @@ window.LESSONS["a1-08"] = {
       type: "table",
       grammar: true,
       title: "Wie spät ist es? (Saat kaç?)",
+      peek: "Es ist acht Uhr.",
       head: ["Saat", "Resmî", "Günlük konuşma"],
       rows: [
         ["8:00", "acht Uhr", "acht"],
@@ -757,6 +769,7 @@ window.LESSONS["a1-08"] = {
       type: "table",
       grammar: true,
       title: "Ayrılabilen fiiller (trennbare Verben)",
+      peek: "Ich stehe um sieben Uhr auf.",
       head: ["Mastar", "Cümlede", "Türkçesi"],
       rows: [
         ["<b>auf</b>stehen", "Ich stehe um sieben Uhr <b>auf</b>.", "Saat yedide kalkıyorum."],
@@ -844,6 +857,7 @@ window.LESSONS["a1-09"] = {
       type: "table",
       grammar: true,
       title: "Çekim",
+      peek: "ich kann, du kannst, er kann",
       head: ["", "können", "müssen", "wollen", "dürfen", "sollen", "möchten"],
       rows: [
         ["ich", "kann", "muss", "will", "darf", "soll", "möchte"],
@@ -933,6 +947,7 @@ window.LESSONS["a1-10"] = {
       type: "table",
       grammar: true,
       title: "İyelik sözcükleri (Possessivartikel)",
+      peek: "mein Vater, meine Mutter",
       head: ["Kimin?", "", "der Vater", "die Mutter", "das Kind", "die Eltern"],
       rows: [
         ["ich", "benim", "mein", "meine", "mein", "meine"],
@@ -1009,6 +1024,7 @@ window.LESSONS["a1-11"] = {
       type: "table",
       grammar: true,
       title: "Dativ artikelleri",
+      peek: "Ich helfe dem Mann.",
       head: ["", "Nominativ", "Akkusativ", "Dativ"],
       rows: [
         ["Eril", "der / ein", "den / einen", "<b>dem / einem</b>"],
@@ -1038,6 +1054,7 @@ window.LESSONS["a1-11"] = {
       type: "table",
       grammar: true,
       title: "Dativ zamirleri",
+      peek: "Hilfst du mir?",
       head: ["Nominativ", "Dativ", "Türkçesi"],
       rows: [
         ["ich", "mir", "bana"], ["du", "dir", "sana"], ["er / es", "ihm", "ona"], ["sie", "ihr", "ona"],
@@ -1049,6 +1066,7 @@ window.LESSONS["a1-11"] = {
       type: "text",
       grammar: true,
       title: "nach mı, zu mu?",
+      peek: "nach Berlin, zum Arzt",
       html:
         "<p><b>nach</b>: artikelsiz şehir ve ülkeler: <i>nach Berlin, nach Deutschland</i>; ve eve: <i>nach Hause</i>.</p>" +
         "<p><b>zu</b>: kişiler ve yerler: <i>zu meiner Mutter, zum Arzt, zur Arbeit</i>.</p>" +
@@ -1118,6 +1136,7 @@ window.LESSONS["a1-12"] = {
       type: "table",
       grammar: true,
       title: "Partizip II nasıl yapılır?",
+      peek: "machen → gemacht",
       head: ["Tür", "Kural", "Örnekler"],
       rows: [
         ["Düzenli", "ge- + kök + -t", "machen → gemacht, kaufen → gekauft, arbeiten → gearbeitet"],
@@ -1132,6 +1151,7 @@ window.LESSONS["a1-12"] = {
       type: "table",
       grammar: true,
       title: "sein ile Perfekt: hareket ve değişim",
+      peek: "Ich bin nach Hause gegangen.",
       head: ["Fiil", "Perfekt", "Türkçesi"],
       rows: [
         ["gehen", "ich <b>bin</b> gegangen", "gittim (yürüyerek)"],

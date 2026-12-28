@@ -16,6 +16,7 @@ window.LESSONS["a2-01"] = {
       type: "table",
       grammar: true,
       title: "sein ve haben: Präteritum",
+      peek: "Ich war müde. Ich hatte keine Zeit.",
       head: ["", "sein", "haben"],
       rows: [
         ["ich", "war", "hatte"],
@@ -31,6 +32,7 @@ window.LESSONS["a2-01"] = {
       type: "table",
       grammar: true,
       title: "Modal fiiller: Präteritum",
+      peek: "Ich konnte nicht kommen.",
       head: ["Mastar", "ich / er", "du", "wir / sie", "Türkçesi"],
       rows: [
         ["können", "konnte", "konntest", "konnten", "-ebildim"],
@@ -117,6 +119,7 @@ window.LESSONS["a2-02"] = {
       type: "table",
       grammar: true,
       title: "Wo? mu, Wohin? mi?",
+      peek: "Das Buch liegt auf dem Tisch.",
       head: ["", "Wo? → Dativ (yer, -de)", "Wohin? → Akkusativ (yön, -e)"],
       rows: [
         ["auf", "Das Buch liegt auf <b>dem</b> Tisch.", "Ich lege das Buch auf <b>den</b> Tisch."],
@@ -131,6 +134,7 @@ window.LESSONS["a2-02"] = {
       type: "table",
       grammar: true,
       title: "Durum fiili ve hareket fiili",
+      peek: "Ich lege das Buch auf den Tisch.",
       head: ["Wo? (durum, Dativ)", "Wohin? (hareket, Akkusativ)", "Türkçesi"],
       rows: [
         ["liegen, lag", "legen, legte", "(yatay) durmak / koymak"],
@@ -222,6 +226,7 @@ window.LESSONS["a2-03"] = {
       type: "table",
       grammar: true,
       title: "Fiil sona: özel durumlar",
+      peek: "…, weil ich früh aufstehe.",
       head: ["Durum", "Ana cümlede", "Yan cümlede"],
       rows: [
         ["Ayrılabilen fiil", "Ich stehe früh <b>auf</b>.", "…, weil ich früh <b>aufstehe</b>."],
@@ -482,6 +487,7 @@ window.LESSONS["a2-06"] = {
       type: "table",
       grammar: true,
       title: "der / die / das'tan sonra",
+      peek: "der alte Mann, die alte Frau",
       head: ["", "Eril", "Dişil", "Nötr", "Çoğul"],
       rows: [
         ["Nominativ", "der alt<b>e</b> Mann", "die alt<b>e</b> Frau", "das alt<b>e</b> Haus", "die alt<b>en</b> Leute"],
@@ -494,6 +500,7 @@ window.LESSONS["a2-06"] = {
       type: "table",
       grammar: true,
       title: "ein / eine / kein / mein'den sonra",
+      peek: "ein alter Mann, eine alte Frau",
       head: ["", "Eril", "Dişil", "Nötr", "Çoğul (kein, mein…)"],
       rows: [
         ["Nominativ", "ein alt<b>er</b> Mann", "eine alt<b>e</b> Frau", "ein alt<b>es</b> Haus", "meine alt<b>en</b> Freunde"],
@@ -564,6 +571,7 @@ window.LESSONS["a2-07"] = {
       type: "table",
       grammar: true,
       title: "Üç form",
+      peek: "Komm! Kommt! Kommen Sie!",
       head: ["Kime?", "Nasıl yapılır?", "kommen", "warten", "nehmen"],
       rows: [
         ["du", "du-formundan -st düşer", "Komm!", "Warte!", "Nimm!"],
@@ -576,6 +584,7 @@ window.LESSONS["a2-07"] = {
       type: "table",
       grammar: true,
       title: "Özel durumlar",
+      peek: "Sei ruhig!",
       head: ["Durum", "du", "ihr", "Sie"],
       rows: [
         ["sein", "Sei ruhig!", "Seid ruhig!", "Seien Sie ruhig!"],
@@ -668,6 +677,7 @@ window.LESSONS["a2-08"] = {
       type: "table",
       grammar: true,
       title: "Soru ve cevap",
+      peek: "Worauf wartest du?",
       head: ["", "Şey", "Kişi"],
       rows: [
         ["Soru", "<b>Worauf</b> wartest du? (Neyi?)", "<b>Auf wen</b> wartest du? (Kimi?)"],
@@ -734,6 +744,7 @@ window.LESSONS["a2-09"] = {
       type: "table",
       grammar: true,
       title: "Dört önemli form",
+      peek: "Ich hätte gern einen Kaffee.",
       head: ["", "werden → würde", "können → könnte", "haben → hätte", "sein → wäre"],
       rows: [
         ["ich", "würde", "könnte", "hätte", "wäre"],
@@ -823,6 +834,7 @@ window.LESSONS["a2-10"] = {
       type: "table",
       grammar: true,
       title: "Doğrudan → dolaylı",
+      peek: "Wissen Sie, wo der Bahnhof ist?",
       head: ["Doğrudan soru", "Dolaylı soru"],
       rows: [
         ["Wo <b>ist</b> der Bahnhof?", "Wissen Sie, wo der Bahnhof <b>ist</b>?"],

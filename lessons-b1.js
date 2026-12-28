@@ -32,6 +32,7 @@ window.LESSONS["b1-01"] = {
       type: "table",
       grammar: true,
       title: "Düzenli ve düzensiz çekim",
+      peek: "ich lebte, ich ging",
       head: ["Kişi", "leben (düzenli)", "arbeiten (kök -t ile biter)", "gehen (düzensiz)"],
       rows: [
         ["ich", "lebte", "arbeit<b>e</b>te", "ging"],
@@ -47,6 +48,7 @@ window.LESSONS["b1-01"] = {
       type: "table",
       grammar: true,
       title: "Ezberlenecek düzensiz biçimler",
+      peek: "gehen, ging, ist gegangen",
       head: ["Mastar", "Präteritum (er/sie)", "Perfekt", "Anlamı"],
       rows: [
         ["gehen", "ging", "ist gegangen", "gitmek"],
@@ -68,6 +70,7 @@ window.LESSONS["b1-01"] = {
       type: "text",
       grammar: true,
       title: "Karışık fiiller ve ayrılabilen fiiller",
+      peek: "denken → dachte",
       html:
         "<p>Bazı fiillerde hem sesli harf değişir hem -te gelir: <i>denken → <b>dachte</b>, bringen → <b>brachte</b>, kennen → <b>kannte</b>, wissen → <b>wusste</b></i>.</p>" +
         "<p>Ayrılabilen fiilde ön ek yine sona gider: <i>Der Zug <b>kam</b> spät <b>an</b>.</i> (Tren geç vardı.)</p>"
@@ -183,6 +186,7 @@ window.LESSONS["b1-02"] = {
       type: "text",
       grammar: true,
       title: "Adım 3: helfen gibi fiiller → dem, der, denen",
+      peek: "der Mann, dem ich helfe",
       html:
         "<p>Bazı fiiller <b>Dativ</b> (kime?) ister: <i>helfen</i> (yardım etmek), <i>gehören</i> (ait olmak), <i>danken</i> (teşekkür etmek).</p>" +
         "<p><i>der Mann, <b>dem</b> ich helfe</i> (yardım ettiğim adam)</p>" +
@@ -193,6 +197,7 @@ window.LESSONS["b1-02"] = {
       type: "table",
       grammar: true,
       title: "Hepsi bir arada",
+      peek: "der, den, dem",
       head: ["Soru", "der", "die", "das", "çoğul"],
       rows: [
         ["Yapan kim? (Nominativ)", "der", "die", "das", "die"],
@@ -205,6 +210,7 @@ window.LESSONS["b1-02"] = {
       type: "text",
       grammar: true,
       title: "Edat varsa başa gelir",
+      peek: "der Freund, mit dem ich lerne",
       html:
         "<p><i>mit, bei, für</i> gibi edatlar zamirin <b>önüne</b> geçer. Hâli edat belirler: <b>mit, bei</b> → Dativ; <b>für</b> → Akkusativ.</p>" +
         "<p><i>der Freund, <b>mit dem</b> ich lerne</i> (birlikte çalıştığım arkadaş)</p>" +
@@ -305,6 +311,7 @@ window.LESSONS["b1-03"] = {
       type: "text",
       grammar: true,
       title: "Etkenden edilgene",
+      peek: "Der Wagen wird repariert.",
       html:
         "<p>Etken: <i>Der Mechaniker repariert <b>den</b> Wagen.</i> (Tamirci arabayı onarıyor.)</p>" +
         "<p>Edilgen: <i><b>Der</b> Wagen <b>wird repariert</b>.</i> (Araba onarılıyor.)</p>" +
@@ -314,6 +321,7 @@ window.LESSONS["b1-03"] = {
       type: "table",
       grammar: true,
       title: "Şimdiki ve geçmiş zaman",
+      peek: "Ich werde abgeholt. Ich wurde abgeholt.",
       head: ["Kişi", "Präsens", "Präteritum"],
       rows: [
         ["ich", "werde abgeholt", "wurde abgeholt"],
@@ -346,6 +354,7 @@ window.LESSONS["b1-03"] = {
       type: "text",
       grammar: true,
       title: "Dativ olduğu gibi kalır",
+      peek: "Mir wird geholfen.",
       html:
         "<p>Yalnızca Akkusativ nesne özne olur. <i>helfen</i> gibi Dativ isteyen fiillerde Dativ değişmez, fiil de <b>wird</b> kalır:</p>" +
         "<p><i><b>Mir</b> wird geholfen.</i> (Bana yardım ediliyor.)</p>" +
@@ -451,6 +460,7 @@ window.LESSONS["b1-04"] = {
       type: "text",
       grammar: true,
       title: "Ayrılabilen fiilde zu ortaya girer",
+      peek: "aufstehen → aufzustehen",
       html:
         "<p>zu, ön ek ile fiilin <b>arasına</b> girer ve tek kelime yazılır:</p>" +
         "<p><i>aufstehen → auf<b>zu</b>stehen, anrufen → an<b>zu</b>rufen, einkaufen → ein<b>zu</b>kaufen</i></p>" +
@@ -557,6 +567,7 @@ window.LESSONS["b1-05"] = {
       type: "table",
       grammar: true,
       title: "hatte mi, war mı?",
+      peek: "Ich hatte gegessen. Ich war gegangen.",
       head: ["Kişi", "essen (haben ile)", "gehen (sein ile)"],
       rows: [
         ["ich", "hatte gegessen", "war gegangen"],

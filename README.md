@@ -5,7 +5,7 @@ It is a plain static site (HTML, CSS, JavaScript): no build step, no server, no 
 
 ## Features
 - **Dersler:** course map from A0 (beginner preparation) to B2 with a recommended next lesson. Each lesson has a picture that is painted as you answer correctly; 70% or higher completes it.
-- **Gramer:** every grammar rule from the lessons on one searchable page.
+- **Gramer:** every grammar rule from the lessons on one searchable page. The example under each rule is the section's `peek` text; without one it is taken from the section itself.
 - **Testler:** a quiz per lesson, an article drill (der/die/das), a mixed review test and a listening drill.
 - **Kartlar:** vocabulary flashcards with spaced repetition (Leitner boxes), in sets of 20 at most: started cards that are due come first, then new words in lesson order. An unfinished set is remembered in `sessionStorage` (`almanca-kart-seti`) until the tab is closed. Boxes and dates are saved only in the normal progress record.
 - **Pronunciation:** natural recordings of every word and sentence (`audio-a0.js`, `audio-a1.js`, `audio-a2.js`, `audio-b1.js`), made with Google Gemini text-to-speech (voice "Charon", model `gemini-3.8-flash-tts`). Packs load in the background, one after the other, and never hold up a page. Anything without a recording falls back to the browser's German voice; Settings lets you pick that voice.

@@ -587,6 +587,14 @@
       <div class="key" aria-hidden="true">${[["der Apfel", "elma"], ["die Tür", "kapı"], ["das Buch", "kitap"]].map(([w, t]) => `<span class="${w.slice(0, 3)}"><b lang="de">${w.slice(0, 3)}</b><span class="stand">${pic(w)}</span><span class="t">${t}</span></span>`).join("")}</div>
       <div class="hero-go"><a class="btn btn-primary" href="#/ders/${first.id}">İlk derse başla</a><span class="muted">${esc(first.tr)}, yaklaşık ${LESSONS[first.id].minutes} dakika</span></div>`;
   }
+  /* Son boyanan resim, yolda "şimdi" durağının hemen yanında görünmüyorsa (ders atlandıysa) başlığın yanında durur. */
+  function lastPainted(next) {
+    const all = readyUnits(), done = all.filter((u) => isDone(u.id));
+    const u = S.tests.map((t) => done.find((x) => t.name === x.level + " · " + x.tr)).find(Boolean) || done[done.length - 1];
+    if (!u || !next || all.indexOf(u) === all.indexOf(next) - 1) return "";
+    const [word] = unitPic(u);
+    return `<a class="last-pic ${word.slice(0, 3)}" data-unit="${u.id}" href="#/ders/${u.id}"><span class="stand">${pic(word, paintOf(u.id))}</span><span><b lang="de">${glue(word)}</b><span class="t">Son boyadığın resim</span></span></a>`;
+  }
   function viewHome(main) {
     const next = nextLesson();
     const weak = weakLesson();
@@ -612,7 +620,7 @@
     const last14 = Array.from({ length: 14 }, (_, k) => addDays(today(), k - 13));
     main.innerHTML = `
       <section class="hero">
-        <div class="wrap hero-text ${started ? "" : "first"}">${started ? `<div>${lead}</div>` : welcome(next)}</div>
+        <div class="wrap hero-text ${started ? "" : "first"}">${started ? `<div>${lead}</div>${lastPainted(next)}` : welcome(next)}</div>
         <div class="road">${frieze(next)}<button type="button" class="icon-btn roll" data-roll="-1" aria-label="Yolu geri kaydır">${ICON.left}</button><button type="button" class="icon-btn roll" data-roll="1" aria-label="Yolu ileri kaydır">${ICON.right}</button></div>
       </section>
       ${APP.hint()}
@@ -685,7 +693,7 @@
         return `<div class="block"><div class="callout mistake"><h3>${ICON.cross}${esc(s.title || "Sık yapılan hatalar")}</h3>${german(keep(s.html), { unit: id, serif: true })}</div></div>`;
       case "table": {
         const isDe = s.head.map((_, k) => germanGroup(s.rows.map((r) => (/<i>/.test(r[k] || "") ? "" : r[k] || ""))));
-        return `<div class="block">${title}<div class="table-wrap"><table><thead><tr>${s.head.map((h) => (h ? `<th scope="col"${langOf(h) === 1 && splitArticle(h) ? ' lang="de"' : ""}>${de(h)}</th>` : "<td></td>")).join("")}</tr></thead><tbody>${s.rows.map((r, n) => `<tr>${r.map((c, k) => `<td${isDe[k] && isDe[k][n] ? ' lang="de"' : ""}>${de(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${s.note ? `<p class="note">${de(s.note)}</p>` : ""}</div>`;
+        return `<div class="block">${title}<div class="table-wrap"><table><thead><tr>${s.head.map((h) => (h ? `<th scope="col"${langOf(h) === 1 && splitArticle(h) ? ' lang="de"' : ""}>${de(h)}</th>` : "<td></td>")).join("")}</tr></thead><tbody>${s.rows.map((r, n) => `<tr>${r.map((c, k) => `<td${isDe[k] && isDe[k][n] ? ' lang="de"' : ""}>${s.say && /^Örnek/.test(s.head[k]) ? c.split(", ").map((x, m) => `<button type="button" class="say-word" data-say="${esc(s.say[n][m])}" title="Dinle">${ICON.speak}<span>${de(x)}</span></button>`).join("") : de(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${s.note ? `<p class="note">${de(s.note)}</p>` : ""}</div>`;
       }
       case "vocab":
         return `<div class="block">${title}${vocabList(s.items, id)}</div>`;
@@ -862,7 +870,7 @@
           ${!ok && correctText ? `Doğru cevap: ${answer(q, correctText, "ans")}` : ""}${extra}</div>`;
         $(".quiz-actions").innerHTML = `<button type="button" class="btn btn-primary" id="next">${i + 1 < items.length ? "Devam et" : "Sonucu gör"}</button>`;
         $("#next").focus({ preventScroll: true });
-        $("#next").onclick = () => { i++; show(); if (window.scrollY > 200) window.scrollTo(0, 0); };
+        $("#next").onclick = () => { i++; show(); window.scrollTo(0, 0); };
         /* Telefonda düğme alta yapışık durur: açıklama arkasında kalıyorsa da kaydır. */
         if ($("#next").getBoundingClientRect().bottom > innerHeight - 8 || $("#fb").getBoundingClientRect().bottom > $(".quiz-actions").getBoundingClientRect().top + 1) $("#fb").scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
         if (q.t === "order") SPEECH.speak(correctText);
@@ -1096,8 +1104,9 @@
   }
 
   /* ───────────── Gramer ───────────── */
-  /* Kuralın tek satırlık özeti: tablonun kendi örneği ya da metindeki ilk Almanca örnek. */
+  /* Kuralın kısa örneği: bölümün kendi "peek" cümlesi; yoksa tablonun örneği ya da metindeki ilk Almanca örnek. */
   function peek(s) {
+    if (s.peek) return esc(s.peek);
     if (s.type !== "table") return (/<i>(.*?)<\/i>/.exec(s.html || "") || [])[1] || "";
     const row = s.rows[0], ex = s.head.findIndex((h) => /^Örnek/.test(h));
     if (/pozisyon/.test(s.head[0])) return row.join(" ");
@@ -1112,7 +1121,7 @@
     });
     main.innerHTML = `<div class="wrap">
       ${pageHead("gramer")}
-      <div class="gram"><nav class="gram-side" aria-label="Konular">${groups.filter((g) => g.items.length).map(({ lv, items }) => `<div><button type="button" class="to-level" data-to="g-${lv.id}" aria-label="${esc(lv.title)} konularına git">${sign(lv, "sm").replace("passed", "")}</button>${[...new Set(items.map((x) => x.u))].map((u) => `<button type="button" data-to="gu-${u.id}">${esc(u.tr)}</button>`).join("")}</div>`).join("")}</nav>
+      <div class="gram"><nav class="gram-side" aria-label="Konular">${groups.filter((g) => g.items.length).map(({ lv, items }, k) => `<div class="${k ? "" : "open"}"><button type="button" class="to-level" data-to="g-${lv.id}" aria-label="${esc(lv.title)} konularına git">${sign(lv, "sm").replace("passed", "")}</button>${[...new Set(items.map((x) => x.u))].map((u) => `<button type="button" data-to="gu-${u.id}">${esc(u.tr)}</button>`).join("")}</div>`).join("")}</nav>
       <div>
         <div class="search-wrap">${ICON.search}<input class="input search" id="gsearch" type="search" placeholder="Ara: artikel, sein, soru" aria-label="Gramer konularında ara"></div>
         <p class="muted" id="gcount" role="status" style="margin-top:var(--s3)"></p>
@@ -1126,6 +1135,18 @@
       </div></div></div>`;
     const inp = $("#gsearch");
     $$("[data-to]").forEach((b) => b.onclick = () => document.getElementById(b.dataset.to).scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }));
+    /* Yan menü: okunan konu işaretli, yalnızca onun seviyesi açık. */
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const at = $(`.gram-side [data-to="${e.target.id}"]`);
+        $$(".gram-side [aria-current]").forEach((b) => b.removeAttribute("aria-current"));
+        at.setAttribute("aria-current", "true");
+        $$(".gram-side > div").forEach((d) => d.classList.toggle("open", d.contains(at)));
+      }), { rootMargin: "-20% 0px -79% 0px" });
+      $$(".g-unit").forEach((g) => io.observe(g));
+      cleanup = () => io.disconnect();
+    }
     inp.addEventListener("input", () => {
       const flat = (s) => s.replace(/\u00a0/g, " "), low = (s) => flat(s).toLocaleLowerCase("tr"), q = low(inp.value.trim());
       let n = 0;
@@ -1201,8 +1222,22 @@
   function viewCards(main) {
     const deck = cardDeck();
     if (!deck.length) {
+      const first = readyUnits()[0], [word, mean] = unitPic(first);
       main.innerHTML = `<div class="wrap slim">${pageHead("kartlar")}
-        <div class="empty">${pic("die Karte", 0)}<h2>Henüz kartın yok</h2><p>Bir dersi açtığında o dersin kelimeleri buraya kendiliğinden eklenir.</p><a class="btn btn-primary" href="#/ders/${readyUnits()[0].id}">İlk derse git</a></div></div>`;
+        <div class="empty no-cards"><div><h2>Henüz kartın yok</h2><p>Bir dersi açtığında o dersin kelimeleri buraya kendiliğinden eklenir.</p><a class="btn btn-primary" href="#/ders/${first.id}">İlk derse git</a></div>
+          <div class="deck"><button type="button" class="flash-card" id="sample">
+            <span class="face"><span class="big" lang="de">${german(esc(word))}</span><small>Örnek kart: çevirmek için dokun</small></span>
+            <span class="face back field ${word.slice(0, 3)}" aria-hidden="true">${pic(word, 0)}<span class="big">${esc(mean)}</span><span class="mid" lang="de">${german(esc(word))}</span></span></button></div></div>
+        <p class="unseen" role="status" id="told"></p></div>`;
+      SPEECH.loadPack(first.level);
+      $("#sample").onclick = () => {
+        const back = $("#sample").classList.toggle("turned"), p = $("#sample .pic");
+        $("#told").textContent = back ? mean : "";
+        paintTo(p, 0);
+        if (!back) return;
+        setTimeout(() => { paintTo(p, 100); setTimeout(() => act(p), 500); }, calm.matches ? 0 : 260);
+        SPEECH.speak(word);
+      };
       return;
     }
     let queue, size, reviewed = 0, busy = false;
@@ -1414,6 +1449,7 @@
       L.sections.forEach((sec) => {
         if (sec.type === "vocab") sec.items.forEach((v) => { add(u.level, v.de); if (v.pl) add(u.level, v.de + ". " + v.pl); });
         if (sec.type === "examples") sec.items.forEach((x) => add(u.level, x.de));
+        if (sec.say) sec.say.flat().forEach((t) => add(u.level, t));
       });
       L.exercises.forEach((e) => {
         if (e.t === "listen") add(u.level, e.de);
@@ -1442,7 +1478,7 @@
   });
   /* Üzerine gelince ya da klavyeyle seçince resim canlanır. */
   ["pointerover", "focusin"].forEach((ev) => document.addEventListener(ev, (e) => {
-    const host = e.target.closest?.(".brand, .stop, .unit, .street a, .near a, .g-unit, .task, .pv, .lesson-head figure");
+    const host = e.target.closest?.(".brand, .stop, .last-pic, .unit, .street a, .near a, .g-unit, .task, .pv, .lesson-head figure");
     if (!host || host === document._hot) return;
     document._hot = host;
     if (ev === "focusin" && !e.target.matches(":focus-visible")) return;
