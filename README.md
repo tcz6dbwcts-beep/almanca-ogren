@@ -71,6 +71,7 @@ All files sit in one folder (no subfolders), so they can be uploaded from an iPa
 - `sw.js`, `manifest.webmanifest`, `icon-*.png`: Home Screen app and offline use.
 - `pictures.js`: the drawings and which lesson uses which.
 - `font-*.woff2`: the two typefaces, open licence in `fonts-license.txt`.
+- `og.png`: the preview picture for shared links (WhatsApp and others). It and the site address are set in the head of `index.html`: change the address there if the site moves.
 - `course.js`: the course map (levels and units).
 - `lessons-a0.js`: A0 beginner lessons (5 units) — how German works, words you know, spelling, survival phrases, grammar terms.
 - `lessons-a1.js`: A1 lessons (all 12 units complete).

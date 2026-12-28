@@ -493,7 +493,7 @@
     f.hidden = !!hide;
     if (hide) return;
     f.innerHTML = `<div class="wrap"><p class="foot-line"><b>${us.length} resimden ${done} tanesi</b> boyandı.</p>
-      <ol class="street">${us.map((u) => `<li><a data-unit="${u.id}" href="#/ders/${u.id}" title="${esc(unitPic(u)[0] + ": " + u.tr)}">${pic(unitPic(u)[0], paintOf(u.id))}<span class="unseen">${esc(u.tr)}</span></a></li>`).join("")}</ol>
+      <ol class="street" style="--n:${Math.ceil(us.length / 2)}">${us.map((u) => `<li><a data-unit="${u.id}" href="#/ders/${u.id}" title="${esc(unitPic(u)[0] + ": " + u.tr)}">${pic(unitPic(u)[0], paintOf(u.id))}<span class="unseen">${esc(u.tr)}</span></a></li>`).join("")}</ol>
       <div class="foot-end"><p>İlerlemen yalnızca bu tarayıcıda saklanır. <a href="#/ayarlar">Yedek al ya da başka cihaza taşı</a></p><p>Almanca ses: Google Gemini</p></div></div>`;
   }
 
@@ -555,9 +555,9 @@
     return { left, size: left.length };
   }
   function levelProgress(lv) {
-    const total = lv.units.length;
+    const total = lv.units.filter((u) => u.ready).length;
     const done = lv.units.filter((u) => isDone(u.id)).length;
-    return { total, done, pct: Math.round((done / total) * 100) };
+    return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
   }
 
   /* ───────────── Ana sayfa ───────────── */
@@ -659,15 +659,15 @@
 
   /* ───────────── Ders haritası ───────────── */
   function viewRoadmap(main) {
-    const next = nextLesson();
+    const next = nextLesson(), topics = (us) => `<ol>${us.map((u) => `<li>${esc(u.tr)}<span lang="de">${glue(u.de)}</span></li>`).join("")}</ol>`;
     main.innerHTML = `<div class="wrap">
       ${pageHead("dersler")}
       ${LEVELS.map((lv) => {
-        const p = levelProgress(lv), ready = lv.units.some((u) => u.ready);
+        const p = levelProgress(lv), ready = lv.units.some((u) => u.ready), later = lv.units.filter((u) => !u.ready);
         return `<section class="level" id="lvl-${lv.id}" aria-label="${esc(lv.title)}">
           <div class="level-info"><h2 style="font:inherit">${ready ? sign(lv) : `<span class="sign off"><b>${lv.id}</b><span>${esc(levelName(lv))}</span></span>`}</h2><div><p>${esc(lv.desc)}</p><p class="count">${ready ? `${p.done} / ${p.total} tamamlandı` : "Hazırlanıyor"}</p></div></div>
-          ${ready ? `<ol class="shelf">${lv.units.map((u) => unitTile(u, next)).join("")}</ol>`
-            : `<div class="soon"><details ${window.matchMedia("(max-width: 760px)").matches ? "" : "open"}><summary>Konuları gör</summary><ol>${lv.units.map((u) => `<li>${esc(u.tr)}<span lang="de">${glue(u.de)}</span></li>`).join("")}</ol></details>${lv === LEVELS.find((x) => !x.units.some((u) => u.ready)) ? `<div class="stand der" aria-hidden="true">${pic("der Kran", 0)}</div>` : ""}</div>`}
+          ${ready ? `<div><ol class="shelf">${lv.units.filter((u) => u.ready).map((u) => unitTile(u, next)).join("")}</ol>${later.length ? `<div class="soon more"><h3>Yakında</h3>${topics(later)}</div>` : ""}</div>`
+            : `<div class="soon"><details ${window.matchMedia("(max-width: 760px)").matches ? "" : "open"}><summary>Konuları gör</summary>${topics(lv.units)}</details>${lv === LEVELS.find((x) => !x.units.some((u) => u.ready)) ? `<div class="stand der" aria-hidden="true">${pic("der Kran", 0)}</div>` : ""}</div>`}
         </section>`;
       }).join("")}</div>`;
     const anchor = location.hash.split("#")[2];
@@ -675,7 +675,6 @@
     showFresh(main);
   }
   function unitTile(u, next) {
-    if (!u.ready) return `<li><div class="unit"><span class="stand"></span><span class="txt"><span class="t">${esc(u.tr)}</span><span class="d" lang="de">${esc(u.de)}</span><span class="s muted">yakında</span></span></div></li>`;
     const st = lessonState(u.id), done = isDone(u.id), now = next && next.id === u.id;
     const status = done ? `Tamamlandı, %${st.best}` : now ? `<span class="mark">sıradaki</span>${st.best != null ? ` %${st.best}` : ""}` : st.best != null ? `En iyi sonucun %${st.best}` : "";
     return `<li><a class="unit ${now ? "now" : ""}" data-unit="${u.id}" href="#/ders/${u.id}"><span class="stand">${pic(unitPic(u)[0], paintOf(u.id))}</span><span class="txt"><span class="w ${unitPic(u)[0].slice(0, 3)}" lang="de">${glue(unitPic(u)[0])}</span><span class="t">${u.num}. ${esc(u.tr)}</span><span class="d" lang="de">${glue(u.de)}</span><span class="s">${status}</span></span></a></li>`;
@@ -880,7 +879,7 @@
         $$(".option").forEach((b) => b.onclick = () => {
           const k = Number(b.dataset.k);
           $$(".option").forEach((x) => { x.disabled = true; if (Number(x.dataset.k) === q.a) x.classList.add("correct"); });
-          if (k !== q.a) b.classList.add("wrong");
+          if (k !== q.a) { b.classList.add("wrong"); $("svg", b).outerHTML = ICON.cross; }
           done(k === q.a, q.o[q.a], "", q.o[k]);
         });
       }
